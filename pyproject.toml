@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fincode-synth"
+version = "1.0.0"
+description = "Natural-language-driven code generation for financial data pipelines"
+requires-python = ">=3.10"
+authors = [{ name = "Shreya Dasgupta" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]

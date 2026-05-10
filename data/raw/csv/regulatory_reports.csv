@@ -1,0 +1,501 @@
+report_id,report_date,regulation,metric_name,metric_value,threshold,business_unit,status
+RR000001,2024-12-27,BCBS 239,large_exposure_limit,0.7287,0.2088,Retail Bank,breach
+RR000002,2024-05-30,Dodd-Frank,capital_ratio,0.1043,0.5341,Treasury,within_limit
+RR000003,2024-07-04,SOX,large_exposure_limit,0.3429,0.3137,Markets,breach
+RR000004,2024-01-25,Basel III,capital_ratio,0.9654,0.5317,Retail Bank,breach
+RR000005,2024-02-21,MiFID II,liquidity_coverage_ratio,0.6448,0.8453,Retail Bank,within_limit
+RR000006,2024-12-07,Dodd-Frank,liquidity_coverage_ratio,0.4135,0.3298,Wealth,breach
+RR000007,2024-12-18,Basel III,transaction_reporting_completeness,1.0935,0.379,Wealth,breach
+RR000008,2024-06-20,Basel III,capital_ratio,0.3909,0.5438,Markets,within_limit
+RR000009,2024-02-21,Dodd-Frank,capital_ratio,0.6463,0.7638,Payments,within_limit
+RR000010,2024-05-08,BCBS 239,large_exposure_limit,0.4087,0.6066,Markets,within_limit
+RR000011,2024-11-13,Basel III,liquidity_coverage_ratio,0.3348,0.9679,Wealth,within_limit
+RR000012,2024-05-14,Dodd-Frank,large_exposure_limit,1.0662,0.63,Retail Bank,breach
+RR000013,2024-12-23,MiFID II,large_exposure_limit,0.9362,0.6708,Treasury,breach
+RR000014,2024-01-03,BCBS 239,capital_ratio,0.3664,0.893,Wealth,within_limit
+RR000015,2024-02-05,MiFID II,capital_ratio,0.982,0.7931,Payments,breach
+RR000016,2024-04-12,BCBS 239,transaction_reporting_completeness,1.1605,0.859,Retail Bank,breach
+RR000017,2024-04-12,Dodd-Frank,capital_ratio,1.1832,0.7147,Treasury,breach
+RR000018,2024-07-09,Dodd-Frank,transaction_reporting_completeness,0.3389,0.3827,Markets,within_limit
+RR000019,2024-06-18,MiFID II,capital_ratio,1.0107,0.7116,Wealth,breach
+RR000020,2024-12-15,SOX,capital_ratio,1.4358,0.3363,Retail Bank,breach
+RR000021,2024-09-26,Basel III,capital_ratio,1.1182,0.5335,Wealth,breach
+RR000022,2024-10-28,SOX,liquidity_coverage_ratio,0.7256,0.5653,Markets,breach
+RR000023,2024-11-29,Basel III,transaction_reporting_completeness,0.4753,0.767,Treasury,within_limit
+RR000024,2024-10-28,Basel III,liquidity_coverage_ratio,1.3074,0.9594,Treasury,breach
+RR000025,2024-07-29,SOX,capital_ratio,0.9651,0.65,Retail Bank,breach
+RR000026,2024-10-18,SOX,liquidity_coverage_ratio,0.3587,0.5371,Retail Bank,within_limit
+RR000027,2024-07-25,BCBS 239,liquidity_coverage_ratio,0.1475,0.449,Wealth,within_limit
+RR000028,2024-10-14,Dodd-Frank,capital_ratio,0.9653,0.4456,Treasury,breach
+RR000029,2024-07-05,MiFID II,liquidity_coverage_ratio,1.3477,0.3237,Payments,breach
+RR000030,2024-10-31,MiFID II,large_exposure_limit,0.6534,0.9835,Treasury,within_limit
+RR000031,2024-11-06,Basel III,liquidity_coverage_ratio,0.3548,0.5512,Retail Bank,within_limit
+RR000032,2024-01-12,SOX,large_exposure_limit,0.4348,0.6926,Payments,within_limit
+RR000033,2024-10-27,Basel III,liquidity_coverage_ratio,0.127,0.9898,Retail Bank,within_limit
+RR000034,2024-02-29,Dodd-Frank,transaction_reporting_completeness,0.6746,0.876,Retail Bank,within_limit
+RR000035,2024-12-13,Dodd-Frank,transaction_reporting_completeness,0.5142,0.7318,Retail Bank,within_limit
+RR000036,2024-12-06,SOX,large_exposure_limit,1.3426,0.5342,Retail Bank,breach
+RR000037,2024-09-02,SOX,liquidity_coverage_ratio,0.3807,0.6,Treasury,within_limit
+RR000038,2024-08-26,MiFID II,transaction_reporting_completeness,0.6302,0.2176,Markets,breach
+RR000039,2024-08-04,Basel III,transaction_reporting_completeness,0.1606,0.6349,Payments,within_limit
+RR000040,2024-07-05,SOX,transaction_reporting_completeness,1.1403,0.5349,Markets,breach
+RR000041,2024-03-17,Dodd-Frank,large_exposure_limit,0.1192,0.7572,Treasury,within_limit
+RR000042,2024-12-02,BCBS 239,transaction_reporting_completeness,0.5213,0.4595,Markets,breach
+RR000043,2024-01-07,BCBS 239,capital_ratio,0.2704,0.5769,Treasury,within_limit
+RR000044,2024-03-16,MiFID II,large_exposure_limit,0.8695,0.3297,Markets,breach
+RR000045,2024-04-23,Dodd-Frank,liquidity_coverage_ratio,1.1127,0.9273,Wealth,breach
+RR000046,2024-09-23,BCBS 239,capital_ratio,0.1122,0.824,Payments,within_limit
+RR000047,2024-05-04,BCBS 239,capital_ratio,0.5124,0.3592,Payments,breach
+RR000048,2024-03-15,BCBS 239,liquidity_coverage_ratio,0.2961,0.3939,Treasury,within_limit
+RR000049,2024-01-14,Dodd-Frank,capital_ratio,0.7996,0.4466,Markets,breach
+RR000050,2024-08-04,MiFID II,liquidity_coverage_ratio,0.395,0.3215,Treasury,breach
+RR000051,2024-10-15,MiFID II,large_exposure_limit,1.44,0.8366,Wealth,breach
+RR000052,2024-05-12,Dodd-Frank,transaction_reporting_completeness,0.8007,0.2303,Wealth,breach
+RR000053,2024-10-24,SOX,large_exposure_limit,1.1364,0.3111,Payments,breach
+RR000054,2024-09-21,MiFID II,transaction_reporting_completeness,1.0834,0.8838,Treasury,breach
+RR000055,2024-01-05,SOX,large_exposure_limit,1.4674,0.8411,Payments,breach
+RR000056,2024-05-31,Basel III,liquidity_coverage_ratio,0.9184,0.8285,Wealth,breach
+RR000057,2024-02-25,SOX,transaction_reporting_completeness,0.1323,0.579,Treasury,within_limit
+RR000058,2024-07-04,Dodd-Frank,liquidity_coverage_ratio,0.4303,0.5743,Wealth,within_limit
+RR000059,2024-11-22,MiFID II,transaction_reporting_completeness,0.9331,0.7552,Markets,breach
+RR000060,2024-03-27,BCBS 239,liquidity_coverage_ratio,1.4963,0.8545,Markets,breach
+RR000061,2024-01-10,Basel III,transaction_reporting_completeness,1.2919,0.4619,Wealth,breach
+RR000062,2024-11-13,MiFID II,liquidity_coverage_ratio,0.4405,0.7851,Wealth,within_limit
+RR000063,2024-02-15,Dodd-Frank,large_exposure_limit,1.3627,0.5992,Treasury,breach
+RR000064,2024-07-12,BCBS 239,transaction_reporting_completeness,0.1067,0.8283,Treasury,within_limit
+RR000065,2024-07-27,Basel III,large_exposure_limit,0.6109,0.7137,Treasury,within_limit
+RR000066,2024-09-13,BCBS 239,transaction_reporting_completeness,0.9366,0.5186,Retail Bank,breach
+RR000067,2024-01-28,MiFID II,capital_ratio,0.3064,0.8133,Treasury,within_limit
+RR000068,2024-07-21,Dodd-Frank,large_exposure_limit,1.102,0.5369,Retail Bank,breach
+RR000069,2024-06-13,BCBS 239,transaction_reporting_completeness,1.2009,0.7237,Wealth,breach
+RR000070,2024-06-20,BCBS 239,capital_ratio,0.6734,0.4694,Wealth,breach
+RR000071,2024-10-02,Basel III,capital_ratio,0.3463,0.3765,Wealth,within_limit
+RR000072,2024-03-04,Dodd-Frank,liquidity_coverage_ratio,0.5411,0.6863,Markets,within_limit
+RR000073,2024-02-02,BCBS 239,capital_ratio,1.221,0.8177,Retail Bank,breach
+RR000074,2024-12-09,MiFID II,capital_ratio,0.9903,0.9798,Wealth,breach
+RR000075,2024-06-06,Dodd-Frank,capital_ratio,0.1486,0.4422,Payments,within_limit
+RR000076,2024-12-18,MiFID II,capital_ratio,0.5271,0.4538,Retail Bank,breach
+RR000077,2024-04-25,BCBS 239,transaction_reporting_completeness,0.9861,0.5175,Retail Bank,breach
+RR000078,2024-07-23,Dodd-Frank,transaction_reporting_completeness,0.9106,0.8256,Wealth,breach
+RR000079,2024-10-09,Dodd-Frank,transaction_reporting_completeness,0.6001,0.533,Payments,breach
+RR000080,2024-06-10,SOX,transaction_reporting_completeness,0.6847,0.3089,Wealth,breach
+RR000081,2024-01-25,BCBS 239,capital_ratio,0.9249,0.3064,Retail Bank,breach
+RR000082,2024-01-12,Dodd-Frank,large_exposure_limit,1.0619,0.5068,Treasury,breach
+RR000083,2024-08-31,Basel III,large_exposure_limit,0.5225,0.6679,Payments,within_limit
+RR000084,2024-01-25,Dodd-Frank,large_exposure_limit,1.1375,0.6673,Payments,breach
+RR000085,2024-06-26,BCBS 239,large_exposure_limit,0.4467,0.5571,Treasury,within_limit
+RR000086,2024-02-23,SOX,liquidity_coverage_ratio,1.298,0.7789,Payments,breach
+RR000087,2024-02-17,MiFID II,large_exposure_limit,1.4719,0.5557,Markets,breach
+RR000088,2024-04-01,Dodd-Frank,liquidity_coverage_ratio,1.2323,0.3623,Treasury,breach
+RR000089,2024-10-21,MiFID II,large_exposure_limit,0.6569,0.8899,Treasury,within_limit
+RR000090,2024-11-24,Basel III,transaction_reporting_completeness,0.3813,0.7269,Treasury,within_limit
+RR000091,2024-08-20,Dodd-Frank,large_exposure_limit,1.1803,0.9887,Wealth,breach
+RR000092,2024-06-16,SOX,large_exposure_limit,1.4509,0.3733,Markets,breach
+RR000093,2024-04-15,SOX,transaction_reporting_completeness,1.308,0.5774,Payments,breach
+RR000094,2024-10-10,BCBS 239,transaction_reporting_completeness,1.0326,0.9795,Retail Bank,breach
+RR000095,2024-06-25,Dodd-Frank,liquidity_coverage_ratio,0.7216,0.4081,Wealth,breach
+RR000096,2024-04-21,Basel III,transaction_reporting_completeness,0.2186,0.3478,Payments,within_limit
+RR000097,2024-10-05,BCBS 239,capital_ratio,1.0704,0.7174,Payments,breach
+RR000098,2024-03-20,MiFID II,large_exposure_limit,0.9027,0.565,Wealth,breach
+RR000099,2024-06-23,BCBS 239,capital_ratio,0.7448,0.2043,Markets,breach
+RR000100,2024-07-28,MiFID II,transaction_reporting_completeness,0.7661,0.2099,Wealth,breach
+RR000101,2024-09-02,SOX,large_exposure_limit,0.785,0.2347,Retail Bank,breach
+RR000102,2024-09-02,Dodd-Frank,large_exposure_limit,1.3812,0.3061,Markets,breach
+RR000103,2024-09-22,BCBS 239,large_exposure_limit,0.6063,0.5203,Wealth,breach
+RR000104,2024-04-18,SOX,capital_ratio,0.3122,0.5306,Treasury,within_limit
+RR000105,2024-09-11,Basel III,transaction_reporting_completeness,0.5378,0.5772,Retail Bank,within_limit
+RR000106,2024-05-24,BCBS 239,large_exposure_limit,0.6918,0.538,Retail Bank,breach
+RR000107,2024-02-22,Basel III,capital_ratio,1.0653,0.946,Retail Bank,breach
+RR000108,2024-04-14,BCBS 239,liquidity_coverage_ratio,0.8792,0.4038,Wealth,breach
+RR000109,2024-01-01,MiFID II,large_exposure_limit,1.1082,0.8088,Payments,breach
+RR000110,2024-08-16,Basel III,capital_ratio,0.1468,0.9394,Markets,within_limit
+RR000111,2024-07-06,Dodd-Frank,capital_ratio,1.3645,0.7487,Retail Bank,breach
+RR000112,2024-11-21,Dodd-Frank,transaction_reporting_completeness,1.0168,0.7586,Retail Bank,breach
+RR000113,2024-12-05,Dodd-Frank,capital_ratio,0.6035,0.5839,Markets,breach
+RR000114,2024-01-31,SOX,transaction_reporting_completeness,0.8524,0.3966,Markets,breach
+RR000115,2024-03-02,SOX,capital_ratio,1.2056,0.6205,Treasury,breach
+RR000116,2024-06-29,Dodd-Frank,large_exposure_limit,1.4736,0.8995,Wealth,breach
+RR000117,2024-08-01,MiFID II,capital_ratio,0.2496,0.9767,Markets,within_limit
+RR000118,2024-08-12,BCBS 239,transaction_reporting_completeness,1.4576,0.5389,Treasury,breach
+RR000119,2024-10-18,BCBS 239,liquidity_coverage_ratio,0.6403,0.8587,Retail Bank,within_limit
+RR000120,2024-05-30,SOX,large_exposure_limit,0.6363,0.8911,Treasury,within_limit
+RR000121,2024-01-16,Dodd-Frank,liquidity_coverage_ratio,0.2818,0.7343,Wealth,within_limit
+RR000122,2024-08-07,BCBS 239,transaction_reporting_completeness,1.466,0.8226,Markets,breach
+RR000123,2024-10-02,BCBS 239,capital_ratio,0.3171,0.4509,Markets,within_limit
+RR000124,2024-02-22,BCBS 239,large_exposure_limit,0.1116,0.963,Retail Bank,within_limit
+RR000125,2024-02-02,SOX,transaction_reporting_completeness,0.6481,0.9007,Wealth,within_limit
+RR000126,2024-11-01,MiFID II,transaction_reporting_completeness,0.6742,0.3211,Wealth,breach
+RR000127,2024-01-20,Basel III,capital_ratio,0.2488,0.4937,Retail Bank,within_limit
+RR000128,2024-11-30,BCBS 239,capital_ratio,0.3904,0.9776,Wealth,within_limit
+RR000129,2024-08-24,Basel III,transaction_reporting_completeness,0.7106,0.4887,Treasury,breach
+RR000130,2024-10-10,BCBS 239,transaction_reporting_completeness,0.488,0.7555,Payments,within_limit
+RR000131,2024-10-17,Dodd-Frank,transaction_reporting_completeness,0.6727,0.2015,Treasury,breach
+RR000132,2024-04-18,Basel III,capital_ratio,1.3281,0.9476,Markets,breach
+RR000133,2024-07-19,MiFID II,large_exposure_limit,0.252,0.6774,Wealth,within_limit
+RR000134,2024-06-04,MiFID II,large_exposure_limit,0.3806,0.8343,Markets,within_limit
+RR000135,2024-07-04,MiFID II,transaction_reporting_completeness,1.2203,0.3482,Wealth,breach
+RR000136,2024-06-17,MiFID II,capital_ratio,0.8749,0.9366,Treasury,within_limit
+RR000137,2024-01-08,SOX,capital_ratio,0.3541,0.6682,Retail Bank,within_limit
+RR000138,2024-07-12,Dodd-Frank,capital_ratio,1.403,0.2448,Retail Bank,breach
+RR000139,2024-11-04,SOX,capital_ratio,1.0342,0.887,Payments,breach
+RR000140,2024-05-19,SOX,liquidity_coverage_ratio,1.1065,0.654,Wealth,breach
+RR000141,2024-01-19,Basel III,capital_ratio,0.1005,0.3699,Payments,within_limit
+RR000142,2024-02-03,SOX,large_exposure_limit,1.019,0.8687,Markets,breach
+RR000143,2024-01-25,Dodd-Frank,transaction_reporting_completeness,1.2357,0.6759,Wealth,breach
+RR000144,2024-11-18,SOX,liquidity_coverage_ratio,0.177,0.498,Retail Bank,within_limit
+RR000145,2024-07-23,SOX,transaction_reporting_completeness,0.34,0.4017,Markets,within_limit
+RR000146,2024-08-29,BCBS 239,liquidity_coverage_ratio,0.9587,0.808,Markets,breach
+RR000147,2024-09-18,Dodd-Frank,capital_ratio,0.5541,0.5934,Wealth,within_limit
+RR000148,2024-05-20,BCBS 239,liquidity_coverage_ratio,1.2993,0.3049,Treasury,breach
+RR000149,2024-05-02,Dodd-Frank,capital_ratio,0.3243,0.8424,Markets,within_limit
+RR000150,2024-10-30,Dodd-Frank,large_exposure_limit,1.106,0.2292,Treasury,breach
+RR000151,2024-08-26,Dodd-Frank,liquidity_coverage_ratio,1.1849,0.3093,Wealth,breach
+RR000152,2024-05-27,Dodd-Frank,large_exposure_limit,0.6881,0.2511,Retail Bank,breach
+RR000153,2024-07-17,Dodd-Frank,large_exposure_limit,0.496,0.8509,Treasury,within_limit
+RR000154,2024-06-22,Dodd-Frank,capital_ratio,0.8604,0.3977,Treasury,breach
+RR000155,2024-11-20,BCBS 239,transaction_reporting_completeness,1.4084,0.7126,Wealth,breach
+RR000156,2024-01-22,BCBS 239,liquidity_coverage_ratio,1.0888,0.5122,Wealth,breach
+RR000157,2024-09-07,MiFID II,large_exposure_limit,0.6487,0.9588,Treasury,within_limit
+RR000158,2024-08-29,Basel III,capital_ratio,1.0016,0.2468,Retail Bank,breach
+RR000159,2024-10-31,Basel III,transaction_reporting_completeness,1.4463,0.7897,Wealth,breach
+RR000160,2024-01-14,MiFID II,liquidity_coverage_ratio,0.1555,0.4898,Markets,within_limit
+RR000161,2024-02-12,BCBS 239,capital_ratio,0.6178,0.7791,Payments,within_limit
+RR000162,2024-03-14,MiFID II,capital_ratio,0.7349,0.8721,Wealth,within_limit
+RR000163,2024-02-13,Dodd-Frank,large_exposure_limit,0.5305,0.4647,Retail Bank,breach
+RR000164,2024-10-29,Basel III,liquidity_coverage_ratio,0.8098,0.7676,Markets,breach
+RR000165,2024-10-06,MiFID II,large_exposure_limit,0.9557,0.2469,Payments,breach
+RR000166,2024-12-09,SOX,transaction_reporting_completeness,0.8586,0.4972,Treasury,breach
+RR000167,2024-02-13,SOX,liquidity_coverage_ratio,1.2226,0.7024,Treasury,breach
+RR000168,2024-03-01,Basel III,large_exposure_limit,0.9247,0.7408,Treasury,breach
+RR000169,2024-04-26,SOX,liquidity_coverage_ratio,1.2807,0.8383,Wealth,breach
+RR000170,2024-08-08,Dodd-Frank,large_exposure_limit,0.7874,0.8652,Wealth,within_limit
+RR000171,2024-07-21,MiFID II,transaction_reporting_completeness,0.6908,0.2671,Retail Bank,breach
+RR000172,2024-06-21,MiFID II,liquidity_coverage_ratio,0.1934,0.5292,Wealth,within_limit
+RR000173,2024-11-15,MiFID II,large_exposure_limit,1.4739,0.9071,Treasury,breach
+RR000174,2024-02-19,BCBS 239,capital_ratio,1.1856,0.2548,Payments,breach
+RR000175,2024-06-03,Basel III,capital_ratio,0.7032,0.2162,Retail Bank,breach
+RR000176,2024-04-07,Basel III,transaction_reporting_completeness,0.8083,0.5164,Payments,breach
+RR000177,2024-03-10,BCBS 239,capital_ratio,1.2069,0.5001,Payments,breach
+RR000178,2024-02-17,SOX,liquidity_coverage_ratio,0.4646,0.5483,Treasury,within_limit
+RR000179,2024-06-12,SOX,liquidity_coverage_ratio,1.1375,0.795,Retail Bank,breach
+RR000180,2024-05-10,SOX,large_exposure_limit,0.2049,0.6056,Retail Bank,within_limit
+RR000181,2024-03-06,BCBS 239,large_exposure_limit,0.718,0.672,Wealth,breach
+RR000182,2024-05-09,BCBS 239,capital_ratio,0.2674,0.5663,Markets,within_limit
+RR000183,2024-08-21,BCBS 239,large_exposure_limit,0.4996,0.6293,Payments,within_limit
+RR000184,2024-02-24,MiFID II,capital_ratio,0.382,0.7556,Payments,within_limit
+RR000185,2024-04-03,Basel III,capital_ratio,0.6378,0.2019,Markets,breach
+RR000186,2024-05-21,MiFID II,transaction_reporting_completeness,1.4956,0.2605,Payments,breach
+RR000187,2024-04-27,SOX,liquidity_coverage_ratio,0.9429,0.2664,Wealth,breach
+RR000188,2024-05-04,Dodd-Frank,transaction_reporting_completeness,0.8833,0.2463,Wealth,breach
+RR000189,2024-02-26,Basel III,transaction_reporting_completeness,0.3941,0.6593,Markets,within_limit
+RR000190,2024-10-25,SOX,capital_ratio,0.3022,0.5467,Retail Bank,within_limit
+RR000191,2024-09-01,SOX,capital_ratio,0.6055,0.7916,Markets,within_limit
+RR000192,2024-12-06,SOX,transaction_reporting_completeness,0.6418,0.7397,Markets,within_limit
+RR000193,2024-11-06,Dodd-Frank,capital_ratio,1.2584,0.8946,Payments,breach
+RR000194,2024-07-14,SOX,liquidity_coverage_ratio,1.344,0.6945,Wealth,breach
+RR000195,2024-11-21,Dodd-Frank,large_exposure_limit,0.8308,0.5938,Retail Bank,breach
+RR000196,2024-06-16,SOX,liquidity_coverage_ratio,0.4047,0.2739,Wealth,breach
+RR000197,2024-04-18,BCBS 239,liquidity_coverage_ratio,0.1698,0.4333,Retail Bank,within_limit
+RR000198,2024-03-22,MiFID II,liquidity_coverage_ratio,1.3064,0.2938,Treasury,breach
+RR000199,2024-10-27,MiFID II,transaction_reporting_completeness,0.8351,0.827,Wealth,breach
+RR000200,2024-01-23,BCBS 239,transaction_reporting_completeness,0.5349,0.8626,Markets,within_limit
+RR000201,2024-06-13,SOX,transaction_reporting_completeness,0.393,0.2747,Wealth,breach
+RR000202,2024-05-21,BCBS 239,liquidity_coverage_ratio,0.3692,0.9294,Treasury,within_limit
+RR000203,2024-08-26,SOX,capital_ratio,0.3569,0.2477,Retail Bank,breach
+RR000204,2024-10-07,SOX,transaction_reporting_completeness,0.5625,0.9135,Retail Bank,within_limit
+RR000205,2024-02-12,Basel III,large_exposure_limit,1.1419,0.7503,Markets,breach
+RR000206,2024-04-19,Basel III,liquidity_coverage_ratio,0.4417,0.8123,Wealth,within_limit
+RR000207,2024-08-25,Dodd-Frank,transaction_reporting_completeness,0.2398,0.9532,Retail Bank,within_limit
+RR000208,2024-05-27,Dodd-Frank,transaction_reporting_completeness,0.5443,0.9916,Payments,within_limit
+RR000209,2024-05-26,MiFID II,transaction_reporting_completeness,0.7683,0.8291,Wealth,within_limit
+RR000210,2024-11-11,BCBS 239,large_exposure_limit,1.3504,0.2048,Retail Bank,breach
+RR000211,2024-07-28,Dodd-Frank,large_exposure_limit,0.7221,0.4938,Treasury,breach
+RR000212,2024-09-05,MiFID II,transaction_reporting_completeness,1.1679,0.2963,Retail Bank,breach
+RR000213,2024-01-03,Basel III,liquidity_coverage_ratio,0.4178,0.8964,Wealth,within_limit
+RR000214,2024-02-19,Dodd-Frank,liquidity_coverage_ratio,0.1496,0.5345,Payments,within_limit
+RR000215,2024-04-26,Basel III,capital_ratio,1.2234,0.747,Treasury,breach
+RR000216,2024-10-30,Basel III,large_exposure_limit,1.1759,0.4926,Payments,breach
+RR000217,2024-04-13,Basel III,transaction_reporting_completeness,1.4193,0.9406,Retail Bank,breach
+RR000218,2024-01-16,BCBS 239,large_exposure_limit,0.734,0.6507,Wealth,breach
+RR000219,2024-01-05,Dodd-Frank,liquidity_coverage_ratio,0.5875,0.3577,Wealth,breach
+RR000220,2024-04-01,Dodd-Frank,liquidity_coverage_ratio,0.9851,0.216,Treasury,breach
+RR000221,2024-02-22,MiFID II,liquidity_coverage_ratio,0.1079,0.2404,Wealth,within_limit
+RR000222,2024-11-18,BCBS 239,liquidity_coverage_ratio,0.9603,0.4241,Markets,breach
+RR000223,2024-02-12,BCBS 239,capital_ratio,0.2172,0.3335,Retail Bank,within_limit
+RR000224,2024-01-01,SOX,transaction_reporting_completeness,0.1612,0.6324,Retail Bank,within_limit
+RR000225,2024-11-03,Dodd-Frank,transaction_reporting_completeness,0.6431,0.8415,Payments,within_limit
+RR000226,2024-01-30,MiFID II,capital_ratio,1.2656,0.7687,Wealth,breach
+RR000227,2024-11-24,SOX,large_exposure_limit,1.0455,0.3031,Retail Bank,breach
+RR000228,2024-02-14,Basel III,transaction_reporting_completeness,0.6634,0.6741,Wealth,within_limit
+RR000229,2024-09-03,BCBS 239,transaction_reporting_completeness,0.789,0.2131,Markets,breach
+RR000230,2024-11-12,BCBS 239,large_exposure_limit,0.2944,0.6859,Payments,within_limit
+RR000231,2024-07-12,MiFID II,capital_ratio,1.3465,0.6553,Payments,breach
+RR000232,2024-12-20,Basel III,transaction_reporting_completeness,0.6531,0.4312,Treasury,breach
+RR000233,2024-02-07,BCBS 239,liquidity_coverage_ratio,0.7503,0.7988,Treasury,within_limit
+RR000234,2024-08-01,Dodd-Frank,transaction_reporting_completeness,0.5873,0.8057,Wealth,within_limit
+RR000235,2024-12-29,Basel III,large_exposure_limit,0.2543,0.9782,Treasury,within_limit
+RR000236,2024-01-14,BCBS 239,transaction_reporting_completeness,1.4799,0.4658,Wealth,breach
+RR000237,2024-06-25,SOX,capital_ratio,0.6428,0.8221,Treasury,within_limit
+RR000238,2024-05-04,Dodd-Frank,transaction_reporting_completeness,1.4171,0.8625,Markets,breach
+RR000239,2024-10-01,BCBS 239,capital_ratio,1.4723,0.4549,Retail Bank,breach
+RR000240,2024-09-19,MiFID II,large_exposure_limit,0.2779,0.5718,Markets,within_limit
+RR000241,2024-09-28,BCBS 239,liquidity_coverage_ratio,0.6886,0.8257,Retail Bank,within_limit
+RR000242,2024-01-04,BCBS 239,liquidity_coverage_ratio,0.5756,0.7327,Markets,within_limit
+RR000243,2024-10-22,Basel III,transaction_reporting_completeness,1.3293,0.715,Payments,breach
+RR000244,2024-11-19,SOX,liquidity_coverage_ratio,0.6246,0.5154,Wealth,breach
+RR000245,2024-09-26,Basel III,large_exposure_limit,0.6724,0.2368,Retail Bank,breach
+RR000246,2024-12-31,Basel III,capital_ratio,1.23,0.6974,Markets,breach
+RR000247,2024-02-29,MiFID II,liquidity_coverage_ratio,0.809,1.0,Retail Bank,within_limit
+RR000248,2024-01-17,Dodd-Frank,liquidity_coverage_ratio,0.8627,0.7726,Payments,breach
+RR000249,2024-01-22,Dodd-Frank,capital_ratio,0.5659,0.7795,Treasury,within_limit
+RR000250,2024-10-11,SOX,liquidity_coverage_ratio,0.1295,0.4529,Wealth,within_limit
+RR000251,2024-04-04,MiFID II,large_exposure_limit,0.8333,0.8926,Wealth,within_limit
+RR000252,2024-09-12,BCBS 239,large_exposure_limit,0.2766,0.2424,Retail Bank,breach
+RR000253,2024-04-28,Basel III,capital_ratio,0.3517,0.8006,Retail Bank,within_limit
+RR000254,2024-07-17,SOX,capital_ratio,1.2639,0.7288,Treasury,breach
+RR000255,2024-05-04,Dodd-Frank,transaction_reporting_completeness,0.713,0.8837,Wealth,within_limit
+RR000256,2024-08-24,SOX,large_exposure_limit,1.2795,0.5938,Wealth,breach
+RR000257,2024-01-01,SOX,transaction_reporting_completeness,0.8783,0.4036,Markets,breach
+RR000258,2024-08-01,MiFID II,liquidity_coverage_ratio,1.1506,0.3442,Payments,breach
+RR000259,2024-01-04,Basel III,transaction_reporting_completeness,0.3062,0.8254,Payments,within_limit
+RR000260,2024-12-27,SOX,large_exposure_limit,0.7071,0.3274,Payments,breach
+RR000261,2024-06-06,MiFID II,large_exposure_limit,0.3056,0.3425,Treasury,within_limit
+RR000262,2024-01-23,BCBS 239,liquidity_coverage_ratio,1.1204,0.5221,Treasury,breach
+RR000263,2024-11-01,Dodd-Frank,transaction_reporting_completeness,0.8546,0.6089,Treasury,breach
+RR000264,2024-12-19,Dodd-Frank,transaction_reporting_completeness,0.8349,0.9104,Retail Bank,within_limit
+RR000265,2024-03-04,BCBS 239,large_exposure_limit,1.3623,0.486,Retail Bank,breach
+RR000266,2024-10-18,Basel III,large_exposure_limit,0.7652,0.3362,Markets,breach
+RR000267,2024-03-11,BCBS 239,large_exposure_limit,1.2293,0.9943,Payments,breach
+RR000268,2024-06-21,MiFID II,transaction_reporting_completeness,1.2081,0.4784,Payments,breach
+RR000269,2024-09-15,Dodd-Frank,capital_ratio,1.377,0.6853,Wealth,breach
+RR000270,2024-10-31,BCBS 239,liquidity_coverage_ratio,0.38,0.2453,Markets,breach
+RR000271,2024-05-01,MiFID II,transaction_reporting_completeness,0.2439,0.6612,Markets,within_limit
+RR000272,2024-07-13,BCBS 239,transaction_reporting_completeness,0.1654,0.7317,Treasury,within_limit
+RR000273,2024-09-14,SOX,capital_ratio,0.3922,0.3849,Payments,breach
+RR000274,2024-09-09,BCBS 239,liquidity_coverage_ratio,0.7992,0.6832,Wealth,breach
+RR000275,2024-12-03,Basel III,large_exposure_limit,1.4229,0.6107,Wealth,breach
+RR000276,2024-08-30,MiFID II,large_exposure_limit,1.0331,0.5025,Wealth,breach
+RR000277,2024-12-10,MiFID II,large_exposure_limit,1.3132,0.3002,Wealth,breach
+RR000278,2024-05-06,SOX,liquidity_coverage_ratio,0.8238,0.2864,Wealth,breach
+RR000279,2024-12-06,SOX,transaction_reporting_completeness,1.3972,0.4079,Retail Bank,breach
+RR000280,2024-02-02,SOX,transaction_reporting_completeness,1.4834,0.4377,Retail Bank,breach
+RR000281,2024-01-19,Dodd-Frank,capital_ratio,0.1136,0.8052,Payments,within_limit
+RR000282,2024-10-31,SOX,transaction_reporting_completeness,1.4208,0.7249,Markets,breach
+RR000283,2024-05-21,SOX,large_exposure_limit,1.1586,0.3861,Retail Bank,breach
+RR000284,2024-10-06,SOX,large_exposure_limit,0.5514,0.5427,Treasury,breach
+RR000285,2024-01-16,BCBS 239,large_exposure_limit,1.4813,0.3544,Treasury,breach
+RR000286,2024-12-29,BCBS 239,capital_ratio,1.3951,0.3985,Markets,breach
+RR000287,2024-08-14,SOX,large_exposure_limit,1.4719,0.5798,Retail Bank,breach
+RR000288,2024-01-27,MiFID II,transaction_reporting_completeness,0.4205,0.7269,Retail Bank,within_limit
+RR000289,2024-07-17,MiFID II,large_exposure_limit,0.257,0.3199,Retail Bank,within_limit
+RR000290,2024-12-30,MiFID II,large_exposure_limit,1.1893,0.6219,Treasury,breach
+RR000291,2024-11-25,Basel III,large_exposure_limit,0.7175,0.5357,Retail Bank,breach
+RR000292,2024-09-11,BCBS 239,liquidity_coverage_ratio,1.1834,0.4744,Retail Bank,breach
+RR000293,2024-09-29,MiFID II,capital_ratio,0.5818,0.7179,Retail Bank,within_limit
+RR000294,2024-08-02,MiFID II,large_exposure_limit,0.1877,0.7231,Markets,within_limit
+RR000295,2024-11-10,SOX,capital_ratio,0.1871,0.2943,Payments,within_limit
+RR000296,2024-01-03,SOX,capital_ratio,1.2659,0.6465,Treasury,breach
+RR000297,2024-05-05,Dodd-Frank,large_exposure_limit,0.1758,0.4463,Payments,within_limit
+RR000298,2024-07-24,BCBS 239,transaction_reporting_completeness,0.4127,0.4245,Retail Bank,within_limit
+RR000299,2024-01-18,Basel III,transaction_reporting_completeness,0.9887,0.4121,Markets,breach
+RR000300,2024-03-13,Dodd-Frank,capital_ratio,1.002,0.8779,Markets,breach
+RR000301,2024-11-25,BCBS 239,liquidity_coverage_ratio,0.1876,0.3822,Retail Bank,within_limit
+RR000302,2024-05-14,Dodd-Frank,transaction_reporting_completeness,0.7614,0.5308,Treasury,breach
+RR000303,2024-03-03,SOX,liquidity_coverage_ratio,0.4027,0.4922,Payments,within_limit
+RR000304,2024-08-20,Basel III,transaction_reporting_completeness,0.156,0.8271,Wealth,within_limit
+RR000305,2024-08-04,Dodd-Frank,capital_ratio,0.2194,0.5375,Wealth,within_limit
+RR000306,2024-09-20,BCBS 239,transaction_reporting_completeness,1.0801,0.7814,Payments,breach
+RR000307,2024-11-27,SOX,liquidity_coverage_ratio,1.0043,0.5411,Payments,breach
+RR000308,2024-12-12,BCBS 239,large_exposure_limit,1.449,0.2783,Treasury,breach
+RR000309,2024-11-21,Basel III,capital_ratio,1.481,0.7375,Wealth,breach
+RR000310,2024-06-17,MiFID II,capital_ratio,1.0366,0.9529,Wealth,breach
+RR000311,2024-01-07,BCBS 239,capital_ratio,0.5694,0.5642,Retail Bank,breach
+RR000312,2024-04-26,Basel III,transaction_reporting_completeness,0.7792,0.3517,Treasury,breach
+RR000313,2024-03-28,SOX,large_exposure_limit,1.4247,0.2826,Retail Bank,breach
+RR000314,2024-09-24,SOX,liquidity_coverage_ratio,0.4201,0.8095,Treasury,within_limit
+RR000315,2024-02-16,Basel III,capital_ratio,0.5748,0.5579,Retail Bank,breach
+RR000316,2024-11-13,BCBS 239,transaction_reporting_completeness,0.698,0.7285,Markets,within_limit
+RR000317,2024-03-11,BCBS 239,liquidity_coverage_ratio,0.5865,0.3997,Payments,breach
+RR000318,2024-01-15,Basel III,transaction_reporting_completeness,0.1192,0.4405,Treasury,within_limit
+RR000319,2024-06-14,BCBS 239,transaction_reporting_completeness,1.2599,0.6693,Retail Bank,breach
+RR000320,2024-10-26,SOX,transaction_reporting_completeness,0.8689,0.2096,Treasury,breach
+RR000321,2024-09-22,Dodd-Frank,capital_ratio,0.949,0.7237,Wealth,breach
+RR000322,2024-10-23,Basel III,liquidity_coverage_ratio,1.216,0.8859,Retail Bank,breach
+RR000323,2024-12-21,Basel III,large_exposure_limit,0.8065,0.6867,Markets,breach
+RR000324,2024-10-04,SOX,liquidity_coverage_ratio,1.02,0.4711,Markets,breach
+RR000325,2024-06-20,Dodd-Frank,transaction_reporting_completeness,0.8849,0.7057,Treasury,breach
+RR000326,2024-04-01,Basel III,liquidity_coverage_ratio,1.4779,0.9918,Treasury,breach
+RR000327,2024-10-30,Dodd-Frank,transaction_reporting_completeness,0.8638,0.534,Wealth,breach
+RR000328,2024-09-05,MiFID II,large_exposure_limit,0.4613,0.6952,Wealth,within_limit
+RR000329,2024-04-07,SOX,liquidity_coverage_ratio,1.3087,0.4323,Markets,breach
+RR000330,2024-01-16,SOX,capital_ratio,0.4376,0.7821,Payments,within_limit
+RR000331,2024-12-21,SOX,transaction_reporting_completeness,0.1468,0.6019,Payments,within_limit
+RR000332,2024-04-18,SOX,liquidity_coverage_ratio,1.4837,0.4442,Payments,breach
+RR000333,2024-03-22,Basel III,transaction_reporting_completeness,0.796,0.3199,Treasury,breach
+RR000334,2024-07-11,SOX,capital_ratio,1.4902,0.9439,Payments,breach
+RR000335,2024-01-24,BCBS 239,capital_ratio,0.9052,0.8101,Markets,breach
+RR000336,2024-03-21,SOX,liquidity_coverage_ratio,0.2526,0.5495,Markets,within_limit
+RR000337,2024-12-11,Dodd-Frank,transaction_reporting_completeness,1.4688,0.6005,Wealth,breach
+RR000338,2024-07-15,Dodd-Frank,large_exposure_limit,0.806,0.3358,Markets,breach
+RR000339,2024-09-14,BCBS 239,capital_ratio,0.8352,0.7994,Retail Bank,breach
+RR000340,2024-07-09,Basel III,transaction_reporting_completeness,1.2491,0.4064,Treasury,breach
+RR000341,2024-09-29,Basel III,capital_ratio,1.107,0.3787,Wealth,breach
+RR000342,2024-06-09,MiFID II,capital_ratio,0.1678,0.5668,Wealth,within_limit
+RR000343,2024-02-08,SOX,large_exposure_limit,0.3492,0.5701,Retail Bank,within_limit
+RR000344,2024-01-20,MiFID II,liquidity_coverage_ratio,1.2335,0.2149,Retail Bank,breach
+RR000345,2024-12-03,Dodd-Frank,large_exposure_limit,1.3595,0.3963,Wealth,breach
+RR000346,2024-03-29,SOX,large_exposure_limit,1.4596,0.571,Markets,breach
+RR000347,2024-10-08,Basel III,liquidity_coverage_ratio,0.2804,0.6995,Payments,within_limit
+RR000348,2024-12-10,MiFID II,liquidity_coverage_ratio,1.3788,0.989,Treasury,breach
+RR000349,2024-12-24,BCBS 239,transaction_reporting_completeness,0.8073,0.7759,Treasury,breach
+RR000350,2024-05-31,Basel III,capital_ratio,0.3571,0.6033,Payments,within_limit
+RR000351,2024-08-28,MiFID II,capital_ratio,1.3235,0.7883,Treasury,breach
+RR000352,2024-10-12,Basel III,liquidity_coverage_ratio,0.8977,0.3677,Retail Bank,breach
+RR000353,2024-10-04,Dodd-Frank,large_exposure_limit,0.7783,0.3049,Retail Bank,breach
+RR000354,2024-10-02,SOX,transaction_reporting_completeness,0.7071,0.504,Wealth,breach
+RR000355,2024-11-08,Dodd-Frank,capital_ratio,0.8637,0.6687,Payments,breach
+RR000356,2024-03-07,MiFID II,large_exposure_limit,0.3709,0.9433,Markets,within_limit
+RR000357,2024-01-16,Basel III,liquidity_coverage_ratio,0.4902,0.7659,Payments,within_limit
+RR000358,2024-09-18,BCBS 239,large_exposure_limit,0.498,0.4687,Treasury,breach
+RR000359,2024-03-06,SOX,large_exposure_limit,0.396,0.8362,Wealth,within_limit
+RR000360,2024-05-28,Dodd-Frank,capital_ratio,1.4379,0.3966,Wealth,breach
+RR000361,2024-10-25,MiFID II,transaction_reporting_completeness,0.1235,0.4289,Retail Bank,within_limit
+RR000362,2024-12-24,BCBS 239,transaction_reporting_completeness,0.8829,0.3686,Retail Bank,breach
+RR000363,2024-04-29,BCBS 239,capital_ratio,0.3744,0.867,Treasury,within_limit
+RR000364,2024-07-15,SOX,liquidity_coverage_ratio,0.3515,0.9042,Wealth,within_limit
+RR000365,2024-11-26,Dodd-Frank,large_exposure_limit,1.0764,0.7497,Retail Bank,breach
+RR000366,2024-05-10,MiFID II,liquidity_coverage_ratio,0.7604,0.2669,Markets,breach
+RR000367,2024-01-17,MiFID II,liquidity_coverage_ratio,1.4062,0.6058,Retail Bank,breach
+RR000368,2024-11-29,MiFID II,liquidity_coverage_ratio,1.3082,0.5434,Treasury,breach
+RR000369,2024-04-16,Dodd-Frank,liquidity_coverage_ratio,0.91,0.8274,Treasury,breach
+RR000370,2024-05-23,BCBS 239,transaction_reporting_completeness,1.0535,0.7714,Retail Bank,breach
+RR000371,2024-03-15,Basel III,large_exposure_limit,1.4018,0.9614,Retail Bank,breach
+RR000372,2024-09-30,Basel III,large_exposure_limit,1.4509,0.8702,Retail Bank,breach
+RR000373,2024-07-25,BCBS 239,transaction_reporting_completeness,1.4235,0.9431,Markets,breach
+RR000374,2024-01-20,Basel III,large_exposure_limit,1.1666,0.9304,Retail Bank,breach
+RR000375,2024-12-11,SOX,liquidity_coverage_ratio,0.4237,0.7166,Markets,within_limit
+RR000376,2024-10-07,SOX,transaction_reporting_completeness,1.3717,0.2704,Retail Bank,breach
+RR000377,2024-12-12,MiFID II,transaction_reporting_completeness,0.2242,0.7917,Wealth,within_limit
+RR000378,2024-02-21,Dodd-Frank,large_exposure_limit,0.2784,0.9973,Markets,within_limit
+RR000379,2024-09-19,SOX,transaction_reporting_completeness,0.5948,0.56,Payments,breach
+RR000380,2024-07-16,BCBS 239,transaction_reporting_completeness,0.6623,0.5954,Retail Bank,breach
+RR000381,2024-02-02,SOX,transaction_reporting_completeness,0.608,0.4507,Markets,breach
+RR000382,2024-09-13,Dodd-Frank,transaction_reporting_completeness,0.4563,0.469,Retail Bank,within_limit
+RR000383,2024-02-02,MiFID II,transaction_reporting_completeness,1.425,0.4916,Wealth,breach
+RR000384,2024-08-18,BCBS 239,capital_ratio,1.2108,0.9344,Wealth,breach
+RR000385,2024-07-08,Dodd-Frank,transaction_reporting_completeness,0.6923,0.9654,Markets,within_limit
+RR000386,2024-03-18,SOX,capital_ratio,0.5773,0.7234,Markets,within_limit
+RR000387,2024-03-28,SOX,large_exposure_limit,1.0883,0.537,Wealth,breach
+RR000388,2024-06-14,Basel III,large_exposure_limit,1.1847,0.2195,Treasury,breach
+RR000389,2024-04-16,BCBS 239,liquidity_coverage_ratio,0.7295,0.8563,Retail Bank,within_limit
+RR000390,2024-08-20,Basel III,capital_ratio,0.2397,0.6405,Retail Bank,within_limit
+RR000391,2024-08-16,Basel III,liquidity_coverage_ratio,0.1725,0.906,Retail Bank,within_limit
+RR000392,2024-08-04,Basel III,transaction_reporting_completeness,0.3289,0.6146,Markets,within_limit
+RR000393,2024-10-11,MiFID II,transaction_reporting_completeness,0.6106,0.7623,Payments,within_limit
+RR000394,2024-08-14,Dodd-Frank,capital_ratio,0.9668,0.2854,Wealth,breach
+RR000395,2024-03-25,Dodd-Frank,transaction_reporting_completeness,0.8287,0.6455,Wealth,breach
+RR000396,2024-01-15,SOX,liquidity_coverage_ratio,0.269,0.4758,Wealth,within_limit
+RR000397,2024-01-26,SOX,capital_ratio,0.6658,0.5506,Wealth,breach
+RR000398,2024-02-17,Dodd-Frank,large_exposure_limit,0.8601,0.2031,Markets,breach
+RR000399,2024-08-08,MiFID II,capital_ratio,1.2877,0.7569,Retail Bank,breach
+RR000400,2024-08-10,Basel III,liquidity_coverage_ratio,1.1562,0.2713,Retail Bank,breach
+RR000401,2024-01-14,SOX,transaction_reporting_completeness,1.4642,0.8377,Treasury,breach
+RR000402,2024-11-06,Dodd-Frank,liquidity_coverage_ratio,0.6184,0.5651,Treasury,breach
+RR000403,2024-01-10,MiFID II,transaction_reporting_completeness,0.2419,0.3187,Payments,within_limit
+RR000404,2024-07-22,BCBS 239,transaction_reporting_completeness,0.6682,0.6661,Payments,breach
+RR000405,2024-02-24,MiFID II,capital_ratio,0.2219,0.4654,Wealth,within_limit
+RR000406,2024-08-14,MiFID II,large_exposure_limit,0.5481,0.9355,Markets,within_limit
+RR000407,2024-12-10,MiFID II,capital_ratio,1.1348,0.4189,Markets,breach
+RR000408,2024-06-14,MiFID II,liquidity_coverage_ratio,0.806,0.5562,Retail Bank,breach
+RR000409,2024-12-31,MiFID II,large_exposure_limit,0.9913,0.7872,Markets,breach
+RR000410,2024-11-12,SOX,large_exposure_limit,0.5772,0.4762,Retail Bank,breach
+RR000411,2024-03-21,MiFID II,large_exposure_limit,1.3336,0.5818,Payments,breach
+RR000412,2024-02-10,Basel III,liquidity_coverage_ratio,1.4683,0.2473,Wealth,breach
+RR000413,2024-05-10,BCBS 239,transaction_reporting_completeness,0.8893,0.3567,Payments,breach
+RR000414,2024-09-30,MiFID II,liquidity_coverage_ratio,0.9567,0.5785,Payments,breach
+RR000415,2024-08-07,MiFID II,large_exposure_limit,0.3168,0.6604,Treasury,within_limit
+RR000416,2024-04-12,Basel III,transaction_reporting_completeness,0.9377,0.8618,Retail Bank,breach
+RR000417,2024-03-04,MiFID II,liquidity_coverage_ratio,0.2482,0.6429,Payments,within_limit
+RR000418,2024-07-22,BCBS 239,large_exposure_limit,0.1386,0.7457,Wealth,within_limit
+RR000419,2024-02-04,MiFID II,transaction_reporting_completeness,1.4827,0.581,Markets,breach
+RR000420,2024-12-15,Basel III,transaction_reporting_completeness,1.2398,0.3385,Wealth,breach
+RR000421,2024-06-05,Basel III,large_exposure_limit,1.38,0.9222,Treasury,breach
+RR000422,2024-06-12,Dodd-Frank,large_exposure_limit,1.4387,0.2448,Retail Bank,breach
+RR000423,2024-10-16,SOX,liquidity_coverage_ratio,0.7863,0.6268,Wealth,breach
+RR000424,2024-10-19,Basel III,transaction_reporting_completeness,0.8199,0.6176,Payments,breach
+RR000425,2024-12-30,Basel III,large_exposure_limit,0.9387,0.9918,Wealth,within_limit
+RR000426,2024-06-03,BCBS 239,transaction_reporting_completeness,0.8995,0.2647,Retail Bank,breach
+RR000427,2024-12-29,Dodd-Frank,capital_ratio,1.2993,0.3811,Markets,breach
+RR000428,2024-11-25,SOX,capital_ratio,0.4682,0.608,Wealth,within_limit
+RR000429,2024-03-06,BCBS 239,capital_ratio,1.2524,0.5908,Wealth,breach
+RR000430,2024-06-02,BCBS 239,liquidity_coverage_ratio,1.1995,0.504,Payments,breach
+RR000431,2024-04-04,MiFID II,transaction_reporting_completeness,1.4213,0.567,Retail Bank,breach
+RR000432,2024-04-12,SOX,transaction_reporting_completeness,0.7105,0.8447,Markets,within_limit
+RR000433,2024-06-12,MiFID II,transaction_reporting_completeness,0.4726,0.6191,Treasury,within_limit
+RR000434,2024-07-17,MiFID II,large_exposure_limit,0.9217,0.2472,Payments,breach
+RR000435,2024-09-10,Basel III,liquidity_coverage_ratio,0.1183,0.6203,Wealth,within_limit
+RR000436,2024-10-13,Dodd-Frank,liquidity_coverage_ratio,0.1432,0.9991,Retail Bank,within_limit
+RR000437,2024-08-28,Dodd-Frank,liquidity_coverage_ratio,0.1433,0.6624,Treasury,within_limit
+RR000438,2024-11-03,Dodd-Frank,transaction_reporting_completeness,0.5509,0.6466,Payments,within_limit
+RR000439,2024-07-23,Basel III,liquidity_coverage_ratio,0.1346,0.3138,Retail Bank,within_limit
+RR000440,2024-02-08,BCBS 239,large_exposure_limit,0.8581,0.482,Payments,breach
+RR000441,2024-09-02,BCBS 239,liquidity_coverage_ratio,0.4251,0.2984,Payments,breach
+RR000442,2024-07-14,SOX,capital_ratio,0.4176,0.5558,Markets,within_limit
+RR000443,2024-09-26,BCBS 239,liquidity_coverage_ratio,0.6497,0.85,Treasury,within_limit
+RR000444,2024-03-22,SOX,liquidity_coverage_ratio,1.1125,0.6286,Markets,breach
+RR000445,2024-06-21,Basel III,capital_ratio,0.6764,0.2591,Payments,breach
+RR000446,2024-01-06,MiFID II,liquidity_coverage_ratio,0.867,0.9864,Retail Bank,within_limit
+RR000447,2024-05-08,MiFID II,transaction_reporting_completeness,0.9806,0.5031,Treasury,breach
+RR000448,2024-12-17,Basel III,transaction_reporting_completeness,0.9323,0.6387,Treasury,breach
+RR000449,2024-08-20,BCBS 239,liquidity_coverage_ratio,0.3082,0.8552,Markets,within_limit
+RR000450,2024-10-06,Dodd-Frank,capital_ratio,1.4955,0.2778,Markets,breach
+RR000451,2024-12-27,Basel III,liquidity_coverage_ratio,1.3691,0.2693,Markets,breach
+RR000452,2024-04-17,Basel III,capital_ratio,1.4167,0.2051,Payments,breach
+RR000453,2024-08-28,SOX,transaction_reporting_completeness,1.0838,0.3136,Payments,breach
+RR000454,2024-02-02,MiFID II,liquidity_coverage_ratio,0.4262,0.2696,Retail Bank,breach
+RR000455,2024-02-27,Basel III,capital_ratio,1.3181,0.6165,Retail Bank,breach
+RR000456,2024-03-29,SOX,transaction_reporting_completeness,0.3647,0.5432,Payments,within_limit
+RR000457,2024-07-09,SOX,large_exposure_limit,1.2008,0.2497,Payments,breach
+RR000458,2024-03-22,Basel III,liquidity_coverage_ratio,0.2513,0.5326,Retail Bank,within_limit
+RR000459,2024-08-03,SOX,capital_ratio,0.3318,0.8685,Markets,within_limit
+RR000460,2024-04-17,SOX,large_exposure_limit,0.2941,0.7404,Payments,within_limit
+RR000461,2024-10-22,MiFID II,liquidity_coverage_ratio,0.638,0.6606,Payments,within_limit
+RR000462,2024-03-22,SOX,liquidity_coverage_ratio,1.4124,0.2538,Treasury,breach
+RR000463,2024-08-14,BCBS 239,large_exposure_limit,1.3944,0.2572,Payments,breach
+RR000464,2024-01-24,SOX,liquidity_coverage_ratio,0.3988,0.9736,Markets,within_limit
+RR000465,2024-05-20,Basel III,liquidity_coverage_ratio,1.0712,0.2079,Retail Bank,breach
+RR000466,2024-10-21,MiFID II,large_exposure_limit,0.2332,0.3045,Wealth,within_limit
+RR000467,2024-03-31,BCBS 239,capital_ratio,1.4449,0.9811,Treasury,breach
+RR000468,2024-04-20,BCBS 239,large_exposure_limit,1.4703,0.7126,Payments,breach
+RR000469,2024-12-15,MiFID II,capital_ratio,0.3059,0.5791,Retail Bank,within_limit
+RR000470,2024-05-21,Dodd-Frank,large_exposure_limit,0.4788,0.587,Markets,within_limit
+RR000471,2024-09-21,SOX,transaction_reporting_completeness,1.4085,0.3385,Treasury,breach
+RR000472,2024-12-02,MiFID II,transaction_reporting_completeness,1.0608,0.692,Retail Bank,breach
+RR000473,2024-10-03,SOX,large_exposure_limit,0.7493,0.4268,Markets,breach
+RR000474,2024-10-01,Basel III,large_exposure_limit,0.2781,0.996,Markets,within_limit
+RR000475,2024-11-16,SOX,transaction_reporting_completeness,0.6741,0.4197,Retail Bank,breach
+RR000476,2024-07-02,SOX,liquidity_coverage_ratio,1.1764,0.3306,Retail Bank,breach
+RR000477,2024-10-19,MiFID II,capital_ratio,1.3231,0.991,Payments,breach
+RR000478,2024-02-24,BCBS 239,capital_ratio,1.1017,0.5204,Payments,breach
+RR000479,2024-03-22,Dodd-Frank,transaction_reporting_completeness,0.4678,0.5528,Markets,within_limit
+RR000480,2024-11-16,Basel III,transaction_reporting_completeness,1.4802,0.5443,Payments,breach
+RR000481,2024-12-02,BCBS 239,large_exposure_limit,0.9704,0.7257,Wealth,breach
+RR000482,2024-05-03,BCBS 239,capital_ratio,1.2183,0.2062,Wealth,breach
+RR000483,2024-01-25,MiFID II,transaction_reporting_completeness,0.636,0.822,Markets,within_limit
+RR000484,2024-06-27,MiFID II,large_exposure_limit,0.7275,0.9693,Retail Bank,within_limit
+RR000485,2024-07-04,SOX,transaction_reporting_completeness,0.445,0.5636,Payments,within_limit
+RR000486,2024-04-13,SOX,large_exposure_limit,0.9516,0.826,Markets,breach
+RR000487,2024-03-29,SOX,capital_ratio,1.342,0.3058,Treasury,breach
+RR000488,2024-06-21,Basel III,large_exposure_limit,0.4636,0.7776,Markets,within_limit
+RR000489,2024-05-06,SOX,large_exposure_limit,1.0079,0.4041,Retail Bank,breach
+RR000490,2024-01-20,Basel III,capital_ratio,0.3434,0.5311,Treasury,within_limit
+RR000491,2024-12-07,Basel III,capital_ratio,0.4131,0.8516,Payments,within_limit
+RR000492,2024-08-31,SOX,capital_ratio,0.267,0.604,Retail Bank,within_limit
+RR000493,2024-02-03,Basel III,large_exposure_limit,0.8685,0.8422,Treasury,breach
+RR000494,2024-05-16,MiFID II,capital_ratio,1.4749,0.9699,Wealth,breach
+RR000495,2024-09-06,Dodd-Frank,transaction_reporting_completeness,1.2935,0.4725,Markets,breach
+RR000496,2024-03-08,MiFID II,large_exposure_limit,1.4597,0.8485,Treasury,breach
+RR000497,2024-08-24,MiFID II,large_exposure_limit,1.3625,0.3426,Retail Bank,breach
+RR000498,2024-07-23,BCBS 239,large_exposure_limit,0.369,0.8753,Payments,within_limit
+RR000499,2024-04-23,Basel III,transaction_reporting_completeness,1.1448,0.2899,Treasury,breach
+RR000500,2024-07-11,MiFID II,large_exposure_limit,0.9041,0.3849,Wealth,breach

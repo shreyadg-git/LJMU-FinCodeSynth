@@ -1,0 +1,28 @@
+{
+  "total_records": 8000,
+  "seed": 42,
+  "by_language": {
+    "sql": 5000,
+    "python": 3000
+  },
+  "by_task_type": {
+    "joining": 582,
+    "time_series": 346,
+    "risk_reporting": 1129,
+    "data_quality": 1137,
+    "profiling": 682,
+    "regulatory_reporting": 607,
+    "validation": 369,
+    "ranking": 582,
+    "aggregation": 946,
+    "financial_calculation": 781,
+    "cleaning": 438,
+    "filtering": 202,
+    "reshaping": 199
+  },
+  "by_difficulty": {
+    "advanced": 1707,
+    "intermediate": 3227,
+    "basic": 3066
+  }
+}

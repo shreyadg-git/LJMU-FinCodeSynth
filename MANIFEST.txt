@@ -1,0 +1,23 @@
+FinCodeSynth Code and Dataset Package
+====================================
+
+Generated package contents:
+- Synthetic NL-to-SQL examples: 5,000 records
+- Synthetic NL-to-Python/Pandas examples: 3,000 records
+- Combined corpus: 8,000 records
+- Train/validation/test split: 5,600 / 1,200 / 1,200 records
+- Raw synthetic financial CSV tables: 10 files
+- SQLite fixture database: data/raw/finance_fixture.db
+- Baseline model: TF-IDF nearest-neighbour retrieval
+- Transformer scripts: CodeT5 training and inference
+- Evaluation metrics: exact match, BLEU-style score, syntax validity, SQL execution match
+- Tests: pytest test suite for metric functions
+
+Validation completed:
+- Synthetic dataset generated successfully
+- Retrieval baseline generated 1,200 predictions
+- Evaluation report generated at outputs/evaluation_report.json
+- Unit tests passed
+
+Important note:
+This is a synthetic academic dataset. It contains no real customer data and should not be used for production financial decisions or regulatory submission without human review and replacement/augmentation using approved datasets.

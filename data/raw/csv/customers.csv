@@ -1,0 +1,501 @@
+customer_id,segment,region,signup_date,risk_band
+C00001,Retail,North,2024-02-27,medium
+C00002,Small Business,South,2020-10-12,high
+C00003,Retail,Central,2020-06-27,high
+C00004,Private Banking,North,2020-03-02,low
+C00005,Small Business,South,2022-10-31,high
+C00006,Retail,Central,2021-02-11,high
+C00007,Private Banking,South,2022-07-08,high
+C00008,Corporate,North,2024-04-03,low
+C00009,Private Banking,East,2021-07-23,low
+C00010,Small Business,East,2020-07-28,low
+C00011,Private Banking,North,2022-01-05,medium
+C00012,Corporate,North,2024-02-03,medium
+C00013,Retail,West,2020-06-10,high
+C00014,Corporate,Central,2024-12-18,medium
+C00015,Small Business,North,2020-04-03,high
+C00016,Small Business,East,2020-06-12,low
+C00017,Retail,West,2021-07-23,medium
+C00018,Corporate,South,2022-01-28,medium
+C00019,Small Business,East,2023-12-08,high
+C00020,Retail,Central,2023-07-24,low
+C00021,Small Business,South,2022-08-04,medium
+C00022,Corporate,Central,2021-03-25,high
+C00023,Corporate,North,2021-04-14,low
+C00024,Corporate,West,2021-07-02,low
+C00025,Small Business,Central,2024-11-29,high
+C00026,Corporate,South,2023-09-04,medium
+C00027,Private Banking,West,2020-10-19,medium
+C00028,Small Business,South,2024-03-05,high
+C00029,Corporate,Central,2022-05-27,high
+C00030,Private Banking,East,2021-03-25,low
+C00031,Private Banking,North,2024-03-27,low
+C00032,Retail,South,2023-07-09,low
+C00033,Private Banking,Central,2020-05-10,medium
+C00034,Private Banking,Central,2022-08-16,high
+C00035,Corporate,Central,2024-10-28,low
+C00036,Retail,Central,2024-03-17,medium
+C00037,Corporate,North,2021-08-24,medium
+C00038,Small Business,West,2020-01-07,high
+C00039,Corporate,Central,2024-04-09,low
+C00040,Retail,East,2024-09-19,high
+C00041,Small Business,South,2022-02-04,low
+C00042,Retail,Central,2021-10-25,medium
+C00043,Retail,North,2022-01-13,medium
+C00044,Small Business,North,2021-05-08,high
+C00045,Retail,North,2024-02-07,medium
+C00046,Retail,Central,2024-04-17,low
+C00047,Small Business,West,2023-01-30,low
+C00048,Corporate,Central,2024-11-21,high
+C00049,Private Banking,South,2023-01-09,high
+C00050,Small Business,East,2022-03-28,high
+C00051,Corporate,West,2022-11-25,medium
+C00052,Retail,South,2021-04-05,low
+C00053,Corporate,North,2023-04-19,high
+C00054,Small Business,Central,2021-03-27,low
+C00055,Retail,North,2021-04-13,low
+C00056,Retail,East,2020-05-25,high
+C00057,Small Business,East,2023-10-02,medium
+C00058,Small Business,Central,2020-09-27,high
+C00059,Private Banking,South,2024-05-25,medium
+C00060,Private Banking,South,2020-07-12,low
+C00061,Private Banking,East,2022-05-17,medium
+C00062,Private Banking,North,2023-10-11,high
+C00063,Retail,North,2022-04-04,high
+C00064,Corporate,North,2021-05-24,low
+C00065,Small Business,Central,2022-07-07,low
+C00066,Private Banking,South,2021-07-24,medium
+C00067,Small Business,North,2022-06-26,high
+C00068,Retail,North,2023-08-28,high
+C00069,Retail,North,2024-03-23,low
+C00070,Small Business,West,2022-09-21,medium
+C00071,Small Business,West,2020-04-30,low
+C00072,Private Banking,North,2022-03-10,medium
+C00073,Private Banking,East,2022-05-16,high
+C00074,Private Banking,South,2021-01-23,medium
+C00075,Small Business,North,2023-04-01,high
+C00076,Retail,East,2020-04-27,low
+C00077,Private Banking,Central,2024-10-12,high
+C00078,Small Business,North,2022-11-06,low
+C00079,Small Business,North,2023-05-03,low
+C00080,Small Business,West,2020-09-02,high
+C00081,Small Business,Central,2023-05-02,low
+C00082,Retail,West,2023-09-08,high
+C00083,Corporate,East,2021-02-22,high
+C00084,Corporate,South,2021-06-27,medium
+C00085,Small Business,East,2022-07-25,medium
+C00086,Retail,North,2022-07-27,high
+C00087,Retail,North,2023-01-06,low
+C00088,Corporate,South,2021-12-15,low
+C00089,Small Business,East,2021-08-06,low
+C00090,Private Banking,Central,2023-12-11,medium
+C00091,Retail,Central,2021-09-05,high
+C00092,Retail,South,2021-06-25,low
+C00093,Retail,Central,2020-11-14,medium
+C00094,Corporate,Central,2021-03-07,high
+C00095,Corporate,South,2023-11-08,high
+C00096,Corporate,Central,2022-09-27,medium
+C00097,Retail,North,2023-07-23,medium
+C00098,Corporate,North,2020-01-08,medium
+C00099,Small Business,East,2020-11-26,high
+C00100,Private Banking,Central,2023-12-16,medium
+C00101,Retail,North,2020-06-03,high
+C00102,Small Business,Central,2020-03-14,medium
+C00103,Small Business,West,2020-09-18,low
+C00104,Corporate,East,2024-06-18,low
+C00105,Corporate,South,2023-10-28,low
+C00106,Retail,East,2024-05-16,high
+C00107,Private Banking,Central,2024-03-14,low
+C00108,Small Business,South,2024-06-26,low
+C00109,Private Banking,North,2021-01-02,high
+C00110,Corporate,West,2024-06-30,high
+C00111,Small Business,East,2020-11-22,high
+C00112,Retail,West,2024-11-21,low
+C00113,Private Banking,South,2021-02-12,medium
+C00114,Corporate,East,2024-08-07,low
+C00115,Small Business,North,2023-09-13,low
+C00116,Private Banking,East,2021-07-24,low
+C00117,Corporate,East,2023-08-06,high
+C00118,Private Banking,Central,2021-11-09,low
+C00119,Retail,East,2020-12-31,high
+C00120,Corporate,North,2020-08-10,high
+C00121,Private Banking,East,2024-02-01,medium
+C00122,Private Banking,Central,2022-11-13,low
+C00123,Private Banking,Central,2021-01-24,medium
+C00124,Retail,West,2020-01-04,high
+C00125,Small Business,East,2022-06-02,low
+C00126,Corporate,Central,2021-10-04,high
+C00127,Retail,East,2022-11-04,medium
+C00128,Private Banking,East,2022-04-04,high
+C00129,Corporate,Central,2020-09-17,low
+C00130,Private Banking,West,2023-10-19,high
+C00131,Small Business,Central,2023-03-11,medium
+C00132,Private Banking,Central,2024-09-03,low
+C00133,Corporate,East,2021-03-06,medium
+C00134,Corporate,West,2022-06-23,medium
+C00135,Small Business,Central,2022-08-27,high
+C00136,Small Business,North,2021-08-04,high
+C00137,Corporate,North,2024-08-03,low
+C00138,Corporate,South,2024-07-09,low
+C00139,Small Business,North,2020-04-04,low
+C00140,Private Banking,Central,2024-10-06,low
+C00141,Private Banking,West,2024-12-19,high
+C00142,Small Business,West,2022-10-09,medium
+C00143,Small Business,South,2023-09-05,high
+C00144,Retail,North,2024-05-13,medium
+C00145,Small Business,South,2024-07-04,high
+C00146,Private Banking,North,2023-02-15,low
+C00147,Retail,West,2020-09-30,medium
+C00148,Corporate,West,2023-06-08,high
+C00149,Private Banking,Central,2022-07-02,low
+C00150,Private Banking,West,2021-06-14,low
+C00151,Corporate,Central,2022-09-19,high
+C00152,Small Business,East,2022-06-19,low
+C00153,Corporate,South,2021-07-10,medium
+C00154,Corporate,Central,2020-06-14,low
+C00155,Small Business,South,2022-02-23,high
+C00156,Small Business,South,2020-05-11,medium
+C00157,Private Banking,East,2023-01-16,medium
+C00158,Private Banking,North,2021-02-27,medium
+C00159,Private Banking,Central,2023-11-25,low
+C00160,Private Banking,West,2020-01-13,medium
+C00161,Corporate,West,2024-10-13,medium
+C00162,Small Business,West,2021-03-25,medium
+C00163,Private Banking,West,2020-02-29,medium
+C00164,Corporate,West,2024-01-23,low
+C00165,Private Banking,South,2023-06-28,high
+C00166,Retail,West,2023-04-27,high
+C00167,Retail,North,2023-08-09,medium
+C00168,Small Business,West,2021-01-07,low
+C00169,Corporate,West,2021-11-01,low
+C00170,Private Banking,East,2021-11-22,medium
+C00171,Corporate,West,2021-05-31,low
+C00172,Private Banking,North,2024-03-14,high
+C00173,Retail,East,2021-04-04,high
+C00174,Retail,North,2024-03-24,low
+C00175,Small Business,South,2024-09-14,low
+C00176,Small Business,South,2020-09-15,medium
+C00177,Retail,Central,2021-03-22,medium
+C00178,Corporate,East,2020-12-09,high
+C00179,Retail,South,2021-09-29,low
+C00180,Retail,East,2023-03-25,high
+C00181,Private Banking,West,2024-01-04,low
+C00182,Retail,Central,2023-11-15,high
+C00183,Small Business,North,2023-11-28,medium
+C00184,Retail,Central,2024-05-21,low
+C00185,Corporate,Central,2022-05-27,high
+C00186,Corporate,North,2022-11-02,high
+C00187,Corporate,North,2024-10-05,medium
+C00188,Private Banking,North,2022-06-06,medium
+C00189,Private Banking,South,2022-06-10,low
+C00190,Corporate,Central,2024-07-13,high
+C00191,Private Banking,West,2022-06-11,high
+C00192,Corporate,East,2024-10-10,low
+C00193,Retail,East,2024-12-10,medium
+C00194,Small Business,West,2023-03-13,high
+C00195,Private Banking,East,2020-02-28,medium
+C00196,Corporate,South,2022-09-25,low
+C00197,Corporate,East,2021-11-28,medium
+C00198,Corporate,Central,2020-01-21,high
+C00199,Small Business,North,2021-05-09,high
+C00200,Private Banking,West,2023-02-11,low
+C00201,Private Banking,West,2022-07-06,low
+C00202,Retail,East,2021-03-29,medium
+C00203,Small Business,East,2023-09-21,high
+C00204,Corporate,West,2023-02-07,high
+C00205,Corporate,West,2024-03-07,high
+C00206,Corporate,East,2023-12-10,medium
+C00207,Corporate,East,2021-05-29,low
+C00208,Retail,South,2021-10-08,low
+C00209,Small Business,South,2021-03-19,high
+C00210,Private Banking,East,2024-01-23,high
+C00211,Corporate,North,2024-09-01,low
+C00212,Corporate,South,2022-01-09,low
+C00213,Corporate,North,2023-12-21,high
+C00214,Small Business,East,2020-04-03,low
+C00215,Corporate,South,2023-07-30,medium
+C00216,Retail,North,2023-03-21,medium
+C00217,Private Banking,West,2022-06-21,medium
+C00218,Small Business,North,2021-06-01,medium
+C00219,Retail,North,2022-03-31,medium
+C00220,Retail,Central,2023-07-13,high
+C00221,Retail,South,2020-11-01,high
+C00222,Corporate,North,2021-05-23,low
+C00223,Private Banking,Central,2023-05-05,high
+C00224,Small Business,Central,2022-02-18,medium
+C00225,Private Banking,East,2024-10-27,high
+C00226,Private Banking,East,2023-03-10,high
+C00227,Retail,Central,2024-02-24,low
+C00228,Small Business,South,2021-06-25,high
+C00229,Retail,South,2021-05-06,low
+C00230,Retail,South,2020-01-06,medium
+C00231,Private Banking,Central,2022-08-20,medium
+C00232,Retail,South,2021-08-13,high
+C00233,Corporate,West,2020-05-25,high
+C00234,Small Business,East,2024-06-01,high
+C00235,Small Business,West,2020-08-23,high
+C00236,Small Business,South,2021-06-28,low
+C00237,Retail,North,2020-12-05,medium
+C00238,Corporate,West,2020-09-11,medium
+C00239,Corporate,West,2021-07-11,high
+C00240,Private Banking,West,2020-06-13,high
+C00241,Retail,West,2024-02-13,medium
+C00242,Corporate,North,2020-07-06,low
+C00243,Retail,East,2023-03-26,low
+C00244,Small Business,West,2022-11-28,high
+C00245,Private Banking,East,2021-01-06,high
+C00246,Private Banking,West,2020-07-05,medium
+C00247,Corporate,West,2021-11-13,medium
+C00248,Retail,South,2021-11-06,medium
+C00249,Private Banking,East,2023-09-18,medium
+C00250,Retail,West,2020-06-29,medium
+C00251,Corporate,East,2020-08-25,medium
+C00252,Retail,Central,2022-08-04,medium
+C00253,Retail,South,2022-11-27,medium
+C00254,Private Banking,West,2024-04-05,low
+C00255,Small Business,East,2023-01-29,low
+C00256,Corporate,West,2024-12-08,high
+C00257,Private Banking,North,2020-02-29,high
+C00258,Small Business,South,2021-09-28,high
+C00259,Retail,Central,2022-04-15,low
+C00260,Small Business,North,2022-08-03,low
+C00261,Small Business,West,2024-01-07,medium
+C00262,Corporate,West,2024-09-05,medium
+C00263,Private Banking,South,2022-07-24,high
+C00264,Small Business,West,2021-01-25,high
+C00265,Small Business,North,2021-07-19,medium
+C00266,Corporate,Central,2021-07-01,low
+C00267,Corporate,East,2024-09-11,high
+C00268,Private Banking,South,2022-07-03,high
+C00269,Private Banking,East,2021-11-11,high
+C00270,Private Banking,West,2021-10-21,low
+C00271,Small Business,Central,2022-02-23,low
+C00272,Private Banking,North,2021-10-13,high
+C00273,Private Banking,West,2022-03-01,high
+C00274,Small Business,West,2020-03-16,low
+C00275,Corporate,North,2024-11-25,medium
+C00276,Retail,Central,2022-07-24,low
+C00277,Small Business,West,2024-11-18,high
+C00278,Small Business,North,2022-08-19,medium
+C00279,Corporate,Central,2023-11-19,medium
+C00280,Retail,East,2024-10-11,high
+C00281,Private Banking,East,2023-07-07,high
+C00282,Private Banking,Central,2020-03-14,high
+C00283,Retail,South,2023-07-16,high
+C00284,Corporate,South,2024-03-09,low
+C00285,Private Banking,North,2024-04-06,high
+C00286,Retail,West,2020-12-06,high
+C00287,Corporate,North,2020-04-04,medium
+C00288,Retail,East,2022-01-04,medium
+C00289,Private Banking,South,2021-05-15,high
+C00290,Private Banking,Central,2023-10-28,low
+C00291,Small Business,South,2020-06-10,high
+C00292,Private Banking,Central,2023-10-31,low
+C00293,Private Banking,Central,2020-10-20,low
+C00294,Private Banking,East,2022-07-30,medium
+C00295,Retail,West,2021-08-12,high
+C00296,Small Business,North,2022-06-23,medium
+C00297,Corporate,West,2023-11-14,medium
+C00298,Private Banking,East,2021-02-11,medium
+C00299,Private Banking,North,2021-04-30,medium
+C00300,Corporate,Central,2021-08-28,high
+C00301,Corporate,North,2024-08-26,high
+C00302,Private Banking,East,2020-01-17,high
+C00303,Retail,Central,2024-03-06,medium
+C00304,Corporate,South,2023-05-28,medium
+C00305,Small Business,South,2023-06-25,medium
+C00306,Small Business,North,2023-07-09,high
+C00307,Retail,East,2024-06-03,medium
+C00308,Retail,Central,2022-01-17,high
+C00309,Small Business,North,2021-08-27,medium
+C00310,Private Banking,South,2021-02-15,low
+C00311,Corporate,Central,2022-10-24,medium
+C00312,Small Business,East,2024-08-15,medium
+C00313,Corporate,East,2024-07-05,low
+C00314,Private Banking,North,2020-10-15,low
+C00315,Private Banking,Central,2022-01-19,low
+C00316,Private Banking,North,2021-06-25,high
+C00317,Retail,West,2022-01-24,high
+C00318,Corporate,Central,2022-02-19,high
+C00319,Corporate,North,2023-10-14,low
+C00320,Private Banking,North,2023-06-22,high
+C00321,Corporate,Central,2021-03-29,high
+C00322,Retail,West,2023-12-06,medium
+C00323,Private Banking,North,2020-10-13,low
+C00324,Retail,East,2022-10-05,low
+C00325,Retail,South,2024-12-22,high
+C00326,Small Business,West,2022-07-18,medium
+C00327,Private Banking,Central,2024-02-29,high
+C00328,Small Business,West,2023-09-03,low
+C00329,Private Banking,Central,2022-04-15,medium
+C00330,Retail,East,2021-03-20,medium
+C00331,Private Banking,South,2024-10-17,medium
+C00332,Retail,East,2023-01-20,high
+C00333,Corporate,North,2022-03-26,medium
+C00334,Small Business,North,2024-10-02,medium
+C00335,Retail,South,2023-08-07,high
+C00336,Retail,North,2024-05-30,medium
+C00337,Small Business,South,2024-05-30,high
+C00338,Small Business,North,2024-08-26,high
+C00339,Small Business,Central,2021-03-18,low
+C00340,Corporate,South,2024-06-03,high
+C00341,Retail,East,2024-10-24,low
+C00342,Small Business,Central,2021-05-28,low
+C00343,Retail,North,2020-09-26,low
+C00344,Corporate,South,2023-04-20,medium
+C00345,Retail,South,2021-06-27,low
+C00346,Small Business,West,2022-12-13,low
+C00347,Retail,West,2022-07-07,medium
+C00348,Retail,West,2022-10-28,low
+C00349,Retail,Central,2021-09-09,medium
+C00350,Retail,North,2022-09-07,medium
+C00351,Private Banking,North,2022-10-01,high
+C00352,Private Banking,North,2020-06-14,medium
+C00353,Small Business,North,2020-09-15,medium
+C00354,Corporate,West,2023-05-08,high
+C00355,Corporate,West,2022-11-01,high
+C00356,Private Banking,North,2024-06-12,high
+C00357,Retail,Central,2024-01-16,low
+C00358,Private Banking,West,2024-12-23,low
+C00359,Private Banking,East,2024-08-21,medium
+C00360,Private Banking,West,2024-02-03,low
+C00361,Corporate,West,2021-10-02,high
+C00362,Corporate,East,2020-11-08,high
+C00363,Private Banking,North,2020-07-05,low
+C00364,Retail,West,2020-07-16,high
+C00365,Corporate,South,2023-02-13,low
+C00366,Corporate,North,2022-04-21,medium
+C00367,Private Banking,North,2021-08-12,high
+C00368,Corporate,East,2020-07-31,high
+C00369,Small Business,South,2023-09-06,medium
+C00370,Small Business,North,2021-12-18,high
+C00371,Corporate,North,2024-04-10,medium
+C00372,Small Business,West,2024-09-26,high
+C00373,Retail,Central,2023-09-09,high
+C00374,Corporate,North,2021-01-04,medium
+C00375,Corporate,East,2021-12-19,low
+C00376,Small Business,South,2023-03-05,high
+C00377,Private Banking,North,2020-10-17,high
+C00378,Retail,North,2024-03-08,high
+C00379,Small Business,West,2022-05-09,medium
+C00380,Corporate,South,2022-01-27,medium
+C00381,Corporate,Central,2023-05-06,low
+C00382,Retail,South,2020-11-18,high
+C00383,Retail,North,2021-07-11,medium
+C00384,Private Banking,West,2023-05-28,medium
+C00385,Private Banking,East,2021-03-17,high
+C00386,Retail,East,2022-05-30,low
+C00387,Corporate,Central,2022-09-23,high
+C00388,Corporate,North,2021-03-27,medium
+C00389,Retail,North,2021-02-22,medium
+C00390,Small Business,South,2024-04-14,medium
+C00391,Corporate,East,2020-09-02,low
+C00392,Private Banking,West,2020-12-25,low
+C00393,Private Banking,Central,2023-12-12,low
+C00394,Corporate,North,2022-03-24,high
+C00395,Retail,West,2020-02-08,medium
+C00396,Retail,East,2023-03-25,medium
+C00397,Private Banking,West,2021-08-15,low
+C00398,Private Banking,North,2021-10-27,low
+C00399,Private Banking,East,2020-06-29,medium
+C00400,Retail,South,2022-06-11,high
+C00401,Private Banking,Central,2020-06-10,medium
+C00402,Corporate,East,2021-03-29,medium
+C00403,Small Business,North,2022-11-11,high
+C00404,Retail,Central,2022-11-10,low
+C00405,Corporate,East,2024-01-29,high
+C00406,Small Business,South,2020-07-29,low
+C00407,Corporate,South,2020-12-21,high
+C00408,Small Business,North,2020-12-28,high
+C00409,Private Banking,West,2024-03-25,high
+C00410,Private Banking,Central,2023-08-09,high
+C00411,Corporate,East,2020-11-05,medium
+C00412,Retail,West,2022-06-24,high
+C00413,Corporate,East,2023-04-26,low
+C00414,Corporate,Central,2020-05-31,medium
+C00415,Private Banking,West,2020-03-18,low
+C00416,Corporate,East,2020-06-06,high
+C00417,Retail,Central,2023-05-01,high
+C00418,Private Banking,West,2023-04-03,high
+C00419,Retail,West,2024-07-16,high
+C00420,Small Business,East,2023-05-24,medium
+C00421,Small Business,North,2022-07-11,low
+C00422,Corporate,North,2022-10-30,high
+C00423,Small Business,North,2021-05-22,high
+C00424,Private Banking,West,2022-12-09,high
+C00425,Small Business,East,2022-02-02,medium
+C00426,Private Banking,West,2024-05-05,medium
+C00427,Retail,East,2020-05-14,medium
+C00428,Retail,Central,2023-10-21,medium
+C00429,Corporate,East,2024-01-22,high
+C00430,Small Business,East,2020-06-15,high
+C00431,Small Business,East,2021-09-27,high
+C00432,Private Banking,South,2023-05-03,high
+C00433,Retail,East,2023-02-18,medium
+C00434,Corporate,South,2023-10-04,high
+C00435,Retail,West,2022-11-07,medium
+C00436,Retail,East,2021-09-24,low
+C00437,Small Business,East,2024-04-18,medium
+C00438,Small Business,South,2020-10-08,low
+C00439,Retail,East,2024-09-25,low
+C00440,Retail,East,2024-11-29,high
+C00441,Small Business,Central,2022-02-10,low
+C00442,Small Business,South,2024-08-29,high
+C00443,Small Business,West,2020-03-30,medium
+C00444,Corporate,South,2022-06-28,high
+C00445,Corporate,West,2021-04-24,high
+C00446,Small Business,East,2024-07-14,medium
+C00447,Small Business,East,2023-10-21,high
+C00448,Private Banking,West,2024-04-24,medium
+C00449,Private Banking,Central,2022-12-16,medium
+C00450,Small Business,South,2024-06-28,high
+C00451,Small Business,East,2020-04-16,high
+C00452,Private Banking,East,2023-02-09,low
+C00453,Retail,East,2020-06-20,low
+C00454,Corporate,West,2022-11-17,low
+C00455,Private Banking,North,2021-03-30,medium
+C00456,Corporate,North,2022-04-29,low
+C00457,Private Banking,Central,2022-02-04,low
+C00458,Private Banking,North,2022-02-06,low
+C00459,Retail,East,2020-07-21,high
+C00460,Corporate,South,2020-10-08,low
+C00461,Corporate,West,2023-11-26,low
+C00462,Private Banking,West,2023-06-14,low
+C00463,Retail,North,2021-06-08,low
+C00464,Small Business,Central,2024-01-29,high
+C00465,Private Banking,North,2024-05-08,medium
+C00466,Small Business,East,2020-09-06,low
+C00467,Small Business,West,2023-08-01,high
+C00468,Private Banking,North,2020-08-15,medium
+C00469,Retail,Central,2023-03-23,low
+C00470,Small Business,East,2022-05-29,low
+C00471,Corporate,South,2023-03-14,medium
+C00472,Small Business,North,2022-12-08,medium
+C00473,Retail,Central,2023-01-19,high
+C00474,Retail,West,2024-11-23,medium
+C00475,Retail,West,2022-02-03,medium
+C00476,Retail,East,2024-06-02,low
+C00477,Corporate,South,2024-02-10,high
+C00478,Retail,Central,2024-02-14,medium
+C00479,Small Business,North,2021-12-22,high
+C00480,Corporate,South,2024-08-27,high
+C00481,Private Banking,West,2023-07-17,low
+C00482,Small Business,North,2024-01-06,medium
+C00483,Retail,East,2021-02-16,low
+C00484,Small Business,North,2021-10-08,medium
+C00485,Private Banking,Central,2022-08-27,medium
+C00486,Retail,South,2021-08-08,medium
+C00487,Retail,East,2021-07-13,low
+C00488,Corporate,West,2024-12-26,medium
+C00489,Private Banking,West,2021-11-25,low
+C00490,Private Banking,West,2022-01-22,high
+C00491,Corporate,North,2024-01-29,medium
+C00492,Retail,West,2023-05-18,low
+C00493,Corporate,East,2020-07-29,low
+C00494,Corporate,East,2021-09-19,medium
+C00495,Private Banking,South,2023-11-13,medium
+C00496,Corporate,West,2020-03-27,high
+C00497,Corporate,Central,2022-06-09,medium
+C00498,Retail,North,2023-10-06,high
+C00499,Private Banking,East,2022-11-16,high
+C00500,Small Business,North,2020-10-19,high
