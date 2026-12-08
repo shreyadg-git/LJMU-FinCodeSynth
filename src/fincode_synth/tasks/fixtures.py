@@ -17,6 +17,7 @@ Type system (logical → SQLite declared type → pandas dtype):
     integer  → INTEGER  → Int64
     decimal  → REAL     → float64   (money: 2 dp; rates: up to 6 dp; SQLite has no DECIMAL)
     date     → TEXT     → datetime64 (ISO ``YYYY-MM-DD``)
+    datetime → TEXT     → datetime64 (``YYYY-MM-DD HH:MM:SS``; SQLite date/time functions accept it)
     boolean  → INTEGER  → boolean   (0/1, CHECK constrained)
 """
 from __future__ import annotations
@@ -32,14 +33,15 @@ from ..common.io import sha256_file, write_json
 
 __all__ = ["Column", "Fixture", "Table", "materialise", "schema_context", "load_rows"]
 
-_SQLITE_TYPE = {"text": "TEXT", "integer": "INTEGER", "decimal": "REAL", "date": "TEXT", "boolean": "INTEGER"}
+_SQLITE_TYPE = {"text": "TEXT", "integer": "INTEGER", "decimal": "REAL", "date": "TEXT", "datetime": "TEXT",
+                "boolean": "INTEGER"}
 _ADDITIVITY = {"additive", "semi_additive", "non_additive", "identifier", "attribute"}
 
 
 @dataclass(frozen=True)
 class Column:
     name: str
-    type: str  # text | integer | decimal | date | boolean
+    type: str  # text | integer | decimal | date | datetime | boolean
     description: str = ""
     unit: str | None = None  # e.g. "currency", "GBP", "ratio", "days", "shares", "percent"
     nullable: bool = True

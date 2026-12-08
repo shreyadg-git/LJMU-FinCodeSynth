@@ -16,3 +16,14 @@ __pycache__/
 data/raw/*/
 !data/raw/csv/
 data/interim/
+
+# Phase 1 build outputs that are regenerated deterministically by the pipelines.
+# Their SHA-256 digests are committed in generation_manifest.json / fixture.json.
+data/synthetic/v2/tasks.jsonl
+data/synthetic/v2/rejected_families.jsonl
+data/synthetic/v2/fixtures/**/*.csv
+data/synthetic/v2/fixtures/**/*.sqlite
+data/paired/tasks.jsonl
+data/paired/rejected_families.jsonl
+data/paired/fixtures/**/*.csv
+data/paired/fixtures/**/*.sqlite

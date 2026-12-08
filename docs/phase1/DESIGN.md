@@ -100,7 +100,7 @@ Implemented in `fincode_synth.execution`.
 * DataFrame: a non-default index is reset into columns (so `groupby` keys become columns).
 * Series: converted to a two-column frame (index, values) unless it has a default index.
 * Values: NaN/None/NaT → `null`; numpy scalars → Python; `Decimal` → float; timestamps at
-  midnight → `YYYY-MM-DD`, else ISO-8601; booleans kept as booleans.
+  midnight → `YYYY-MM-DD`, else `YYYY-MM-DD HH:MM:SS` (SQLite's text form); booleans kept as booleans.
 
 ### 5.4 Comparison – `compare.compare_results(pred, gold, rules)`
 Defaults (documented per task when overridden):

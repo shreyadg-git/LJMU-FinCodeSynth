@@ -9,7 +9,8 @@
   non-contiguous after filtering) is dropped.
 * Series: the same index rule, then the values become the last column.
 * Values: NaN/None/NaT/pd.NA → ``None``; numpy scalars → Python; ``Decimal`` → float; timestamps
-  at midnight → ``YYYY-MM-DD`` else ISO-8601; periods → ``str``; booleans stay booleans.
+  at midnight → ``YYYY-MM-DD`` else ``YYYY-MM-DD HH:MM:SS[.ffffff]`` (SQLite's text form, so SQL
+  and Pandas outputs compare equal); periods → ``str``; booleans stay booleans.
 
 This module must stay importable without pandas (the SQL path does not need it).
 """
@@ -21,6 +22,12 @@ from decimal import Decimal
 from typing import Any, Sequence
 
 __all__ = ["canonical_value", "frame_result", "scalar_result", "to_result"]
+
+
+def _dt_text(v: _dt.datetime) -> str:
+    if v.tzinfo is not None:
+        return v.isoformat()
+    return v.strftime("%Y-%m-%d %H:%M:%S.%f" if v.microsecond else "%Y-%m-%d %H:%M:%S")
 
 
 def canonical_value(v: Any) -> Any:
@@ -71,7 +78,7 @@ def canonical_value(v: Any) -> Any:
                 return None
             if v.hour == v.minute == v.second == v.microsecond == v.nanosecond == 0 and v.tzinfo is None:
                 return v.strftime("%Y-%m-%d")
-            return v.isoformat()
+            return _dt_text(v.to_pydatetime())
         if isinstance(v, pd.Period):
             return str(v)
         if isinstance(v, pd.Timedelta):
@@ -81,7 +88,7 @@ def canonical_value(v: Any) -> Any:
     if isinstance(v, _dt.datetime):
         if v.hour == v.minute == v.second == v.microsecond == 0 and v.tzinfo is None:
             return v.strftime("%Y-%m-%d")
-        return v.isoformat()
+        return _dt_text(v)
     if isinstance(v, _dt.date):
         return v.isoformat()
     try:  # pd.NA-like objects that are not caught above
