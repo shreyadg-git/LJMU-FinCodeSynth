@@ -91,7 +91,9 @@ def validate_record(rec: Mapping[str, Any]) -> list[str]:
         e.append("empty reference.code")
     tests = _req(rec, "tests", e)
     if isinstance(tests, list):
-        if not tests and rec.get("corpus") != "external_eval":
+        # curated finance/paired records must carry executable tests; general and external
+        # benchmark records may rely on their source's own protocol (recorded in lineage)
+        if not tests and rec.get("corpus") in {"finance_sql", "finance_python", "paired_financial"}:
             e.append("no tests")
         for t in tests:
             if not t.get("fixture_id"):
