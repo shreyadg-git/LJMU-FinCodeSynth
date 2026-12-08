@@ -5,11 +5,11 @@
     "readme": "https://www.sec.gov/files/aqfs.pdf"
   },
   "environment": {
-    "generated_utc": "2026-12-08T13:09:05+00:00",
+    "generated_utc": "2026-12-08T15:43:22+00:00",
     "git": {
       "branch": "shreyadg56/phase1-dataset-curation",
-      "commit": "c17496c8c74d56305b9fe9764c7e4f35b34e9a8e",
-      "dirty": false
+      "commit": "4081164f2d79b9caab33cdd0a1fc17ad7650914c",
+      "dirty": true
     },
     "implementation": "CPython",
     "libraries": {
@@ -26,7 +26,125 @@
     "seed": null,
     "sqlite": "3.49.1"
   },
-  "files": [],
+  "files": [
+    {
+      "bytes": 97900752,
+      "path": "data/raw/sec_fsds/2021q1.zip",
+      "quarter": "2021q1",
+      "retrieved_utc": "2026-12-08T15:42:50+00:00",
+      "reused": true,
+      "sha256": "6a776a9fa3d974476101efa9a4bfc531b7cdc2763abd45a6f70dd240a223843b",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2021q1.zip"
+    },
+    {
+      "bytes": 97252395,
+      "path": "data/raw/sec_fsds/2021q3.zip",
+      "quarter": "2021q3",
+      "retrieved_utc": "2026-12-08T15:42:51+00:00",
+      "reused": true,
+      "sha256": "0fae2ceb149c0fe7e83b35b19157f910c864dee7e25d5ecf8b93dc42ee261b99",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2021q3.zip"
+    },
+    {
+      "bytes": 102642081,
+      "path": "data/raw/sec_fsds/2021q4.zip",
+      "quarter": "2021q4",
+      "retrieved_utc": "2026-12-08T15:42:52+00:00",
+      "reused": true,
+      "sha256": "30d21449c0488e71dfb88ba8f85644a0e72194864e95111b3c1c120b3514c594",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2021q4.zip"
+    },
+    {
+      "bytes": 103669919,
+      "path": "data/raw/sec_fsds/2022q1.zip",
+      "quarter": "2022q1",
+      "retrieved_utc": "2026-12-08T15:42:53+00:00",
+      "reused": true,
+      "sha256": "2ebeef77727a383f878bc28ff22498fd292a8dbab04216877b4b130ca00c1520",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2022q1.zip"
+    },
+    {
+      "bytes": 97589396,
+      "path": "data/raw/sec_fsds/2022q3.zip",
+      "quarter": "2022q3",
+      "retrieved_utc": "2026-12-08T15:42:54+00:00",
+      "reused": true,
+      "sha256": "4bbfdc953177acf1a430a9f0a624dd8244bc81292d42872107d0446d06167c26",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2022q3.zip"
+    },
+    {
+      "bytes": 111091525,
+      "path": "data/raw/sec_fsds/2022q4.zip",
+      "quarter": "2022q4",
+      "retrieved_utc": "2026-12-08T15:42:55+00:00",
+      "reused": true,
+      "sha256": "83bdc7a9545479eb64d118688c888ba8e7554ebc774f3ab8a8b0cc1decb87f28",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2022q4.zip"
+    },
+    {
+      "bytes": 113974946,
+      "path": "data/raw/sec_fsds/2023q1.zip",
+      "quarter": "2023q1",
+      "retrieved_utc": "2026-12-08T15:42:56+00:00",
+      "reused": true,
+      "sha256": "479638c1be4088fa2ae42d2947468913eaff5ad0f093c412ba4340af8a8f791e",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2023q1.zip"
+    },
+    {
+      "bytes": 117776944,
+      "path": "data/raw/sec_fsds/2023q3.zip",
+      "quarter": "2023q3",
+      "retrieved_utc": "2026-12-08T15:42:57+00:00",
+      "reused": true,
+      "sha256": "f075d721dde4393dabd49c1746578294ada4665ec29c85c2b3184f44f6f09187",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2023q3.zip"
+    },
+    {
+      "bytes": 120272357,
+      "path": "data/raw/sec_fsds/2023q4.zip",
+      "quarter": "2023q4",
+      "retrieved_utc": "2026-12-08T15:42:58+00:00",
+      "reused": true,
+      "sha256": "ad23c5505e59b7305e16bfebb8bb839476689330b85a3e1ce216f809b18d1521",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2023q4.zip"
+    },
+    {
+      "bytes": 124336804,
+      "path": "data/raw/sec_fsds/2024q1.zip",
+      "quarter": "2024q1",
+      "retrieved_utc": "2026-12-08T15:42:59+00:00",
+      "reused": true,
+      "sha256": "94c7894b00903f8ff7186c4250ba1c1daa1bde8b3a0b26fae68f72608b2ffc9b",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2024q1.zip"
+    },
+    {
+      "bytes": 118280418,
+      "path": "data/raw/sec_fsds/2024q3.zip",
+      "quarter": "2024q3",
+      "retrieved_utc": "2026-12-08T15:43:00+00:00",
+      "reused": true,
+      "sha256": "b1823f2d65189f0d5ecbb1968d683c59df762129ae1b23bda0394093a69e0da9",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2024q3.zip"
+    },
+    {
+      "bytes": 122932548,
+      "path": "data/raw/sec_fsds/2024q4.zip",
+      "quarter": "2024q4",
+      "retrieved_utc": "2026-12-08T15:43:01+00:00",
+      "reused": true,
+      "sha256": "9a2cbbaf39c94aa642b33d512f4def92b198d3bfd12d2267bcd27abe55b9902d",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2024q4.zip"
+    },
+    {
+      "bytes": 127765057,
+      "path": "data/raw/sec_fsds/2025q1.zip",
+      "quarter": "2025q1",
+      "retrieved_utc": "2026-12-08T15:43:02+00:00",
+      "reused": true,
+      "sha256": "4386e7057cc216b6fc729d8f957998acb831d29be7b16f6d8ed0f6b1ab74eba5",
+      "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2025q1.zip"
+    }
+  ],
   "homepage": "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
   "license": {
     "as_stated_by": "sec.gov: 'Information presented on www.sec.gov is considered public information and may be copied or further distributed'",
@@ -36,13 +154,6 @@
   "may_redistribute": "yes (public information; cite SEC/DERA)",
   "may_train": true,
   "name": "SEC Financial Statement Data Sets (selected 10-K/10-K/A subset)",
-  "next_steps": [
-    "export SEC_USER_AGENT=\"FinCodeSynth research (LJMU MSc) <name> <email>\"",
-    "PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.sec_fsds download",
-    "PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.sec_fsds transform",
-    "PYTHONPATH=src .venv-py313/bin/python -m fincode_synth.ingest.sec_fsds profile",
-    "(gateway fallback) download the zips listed in plan.urls by hand, then: ... sec_fsds download --mode manual --zip-dir <dir>"
-  ],
   "plan": {
     "amendment_window": 0,
     "approx_download": "about 50-100 MB per quarterly zip (num.txt dominates)",
@@ -700,18 +811,96 @@
     ]
   },
   "priority": "essential",
-  "raw_counts": {},
-  "retrieved_utc": "2026-12-08T13:09:05+00:00",
+  "raw_counts": {
+    "2021q1": {
+      "num.txt": 3072093,
+      "pre.txt": 731431,
+      "sub.txt": 6316,
+      "tag.txt": 88054
+    },
+    "2021q3": {
+      "num.txt": 3172372,
+      "pre.txt": 790997,
+      "sub.txt": 7499,
+      "tag.txt": 92636
+    },
+    "2021q4": {
+      "num.txt": 3389370,
+      "pre.txt": 815303,
+      "sub.txt": 7556,
+      "tag.txt": 99012
+    },
+    "2022q1": {
+      "num.txt": 3264632,
+      "pre.txt": 832867,
+      "sub.txt": 7237,
+      "tag.txt": 105253
+    },
+    "2022q3": {
+      "num.txt": 3229151,
+      "pre.txt": 807465,
+      "sub.txt": 7474,
+      "tag.txt": 93528
+    },
+    "2022q4": {
+      "num.txt": 3543392,
+      "pre.txt": 806371,
+      "sub.txt": 7280,
+      "tag.txt": 95778
+    },
+    "2023q1": {
+      "num.txt": 3428670,
+      "pre.txt": 804536,
+      "sub.txt": 6754,
+      "tag.txt": 103115
+    },
+    "2023q3": {
+      "num.txt": 3572434,
+      "pre.txt": 774797,
+      "sub.txt": 7067,
+      "tag.txt": 89580
+    },
+    "2023q4": {
+      "num.txt": 3699124,
+      "pre.txt": 769208,
+      "sub.txt": 6882,
+      "tag.txt": 88228
+    },
+    "2024q1": {
+      "num.txt": 3428694,
+      "pre.txt": 726155,
+      "sub.txt": 6028,
+      "tag.txt": 86529
+    },
+    "2024q3": {
+      "num.txt": 3521878,
+      "pre.txt": 741760,
+      "sub.txt": 6699,
+      "tag.txt": 83106
+    },
+    "2024q4": {
+      "num.txt": 3705078,
+      "pre.txt": 737504,
+      "sub.txt": 6491,
+      "tag.txt": 84365
+    },
+    "2025q1": {
+      "num.txt": 3658551,
+      "pre.txt": 750778,
+      "sub.txt": 6231,
+      "tag.txt": 90655
+    }
+  },
+  "retrieved_utc": "2026-12-08T15:43:17+00:00",
   "role": "real_financial",
   "source_id": "sec_fsds",
-  "status": "pending_user_agent",
-  "status_reasons": [
-    "SEC_USER_AGENT is not set (or has no contact e-mail). sec.gov returns HTTP 403 to undeclared clients; no User-Agent is invented and no personal address is taken from git config. Parsing/transform logic is unit-tested on a synthetic sample."
-  ],
+  "status": "ok",
+  "status_reasons": [],
   "usage_notes": [
     "Data are as filed by registrants and not reviewed by the SEC; values can be restated later.",
     "Fair access: declared User-Agent with contact details required (https://www.sec.gov/os/accessing-edgar-data); <= 10 requests/s.",
     "Used by 1D for paired SQL/Pandas tasks (evaluation slice paired_real_world, never training).",
     "Only scripts/manifests are committed; data are regenerated from the quarterly zips."
-  ]
+  ],
+  "user_agent_declared": true
 }

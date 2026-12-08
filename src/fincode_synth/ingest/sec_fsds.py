@@ -237,6 +237,40 @@ def read_tsv(path: Path, chunksize: int | None = None):
                        encoding="utf-8", encoding_errors="replace", chunksize=chunksize, low_memory=False)
 
 
+def read_num_for(path: Path, adsh: set[str], stats: dict[str, int] | None = None):
+    """Read only the ``num.txt`` rows of the selected submissions.
+
+    FSDS ``num.txt`` is tab-separated without quoting, but free-text ``footnote`` values can contain
+    tab characters, which breaks a fixed-width CSV parser (observed: 33 fields on a 10-column row).
+    Each line is therefore split into at most ``len(header)`` fields so any extra tabs stay inside the
+    final (footnote) field. Rows are filtered on ``adsh`` before parsing, which also keeps memory low.
+    ``stats['read']`` counts every data row; ``stats['footnote_tab_repaired']`` counts repaired rows.
+    """
+    import pandas as pd
+
+    st = stats if stats is not None else {}
+    rows: list[list[str]] = []
+    read = repaired = 0
+    with Path(path).open("r", encoding="utf-8", errors="replace", newline="\n") as fh:
+        header = fh.readline().rstrip("\r\n").split("\t")
+        n = len(header)
+        for line in fh:
+            read += 1
+            key = line.split("\t", 1)[0]
+            if key not in adsh:
+                continue
+            parts = line.rstrip("\r\n").split("\t", n - 1)
+            if line.count("\t") > n - 1:
+                repaired += 1
+            if len(parts) < n:
+                parts += [""] * (n - len(parts))
+            rows.append(parts)
+    st["read"] = st.get("read", 0) + read
+    st["footnote_tab_repaired"] = st.get("footnote_tab_repaired", 0) + repaired
+    df = pd.DataFrame(rows, columns=header, dtype="str")
+    return df.replace({"": pd.NA})
+
+
 def select_submissions(sub, ciks: Iterable[int] | None = None, fy_from: int = FY_FROM, fy_to: int = FY_TO):
     """Rule 1. Returns the selected submissions with typed fields and alignment flags."""
     import pandas as pd
@@ -268,7 +302,8 @@ def select_facts(num, subs, stats: dict[str, int] | None = None):
     def bump(k: str, n: int) -> None:
         st[k] = st.get(k, 0) + int(n)
 
-    bump("read", len(num))
+    if "read" not in st:
+        bump("read", len(num))
     f = num[num["adsh"].isin(set(subs["adsh"]))]
     bump("selected_submission", len(f))
     f = f[f["tag"].isin(TAGS.keys())]
@@ -327,11 +362,8 @@ def transform_quarter(qdir: Path, ciks: Iterable[int] | None = None, fy_from: in
     qdir = Path(qdir)
     subs = select_submissions(read_tsv(qdir / "sub.txt"), ciks, fy_from, fy_to)
     stats: dict[str, int] = {}
-    parts = []
-    reader = read_tsv(qdir / "num.txt", chunksize=chunksize)
-    for chunk in reader:
-        parts.append(select_facts(chunk, subs, stats))
-    facts = pd.concat(parts, ignore_index=True) if parts else select_facts(read_tsv(qdir / "num.txt"), subs, stats)
+    num = read_num_for(qdir / "num.txt", set(subs["adsh"]), stats)
+    facts = select_facts(num, subs, stats)
     tags = pd.DataFrame()
     if (qdir / "tag.txt").exists():
         t = read_tsv(qdir / "tag.txt")

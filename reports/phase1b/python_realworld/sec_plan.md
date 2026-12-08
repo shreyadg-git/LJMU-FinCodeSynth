@@ -1,6 +1,6 @@
 ## SEC Financial Statement Data Sets - selection plan
 
-Status: **pending_user_agent**. Fiscal years 2021-2024, forms 10-K, 10-K/A; 28 filers across 10 sectors; quarterly zips needed: 2021q1, 2021q3, 2021q4, 2022q1, 2022q3, 2022q4, 2023q1, 2023q3, 2023q4, 2024q1, 2024q3, 2024q4, 2025q1 (13; 18 with a one-quarter amendment window).
+Status: **ok**. Fiscal years 2021-2024, forms 10-K, 10-K/A; 28 filers across 10 sectors; quarterly zips needed: 2021q1, 2021q3, 2021q4, 2022q1, 2022q3, 2022q4, 2023q1, 2023q3, 2023q4, 2024q1, 2024q3, 2024q4, 2025q1 (13; 18 with a one-quarter amendment window).
 
 | CIK | Ticker | Filer | Sector | FYE month | Calendar note |
 |---:|---|---|---|---:|---|
