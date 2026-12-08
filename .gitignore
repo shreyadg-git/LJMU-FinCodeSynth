@@ -1,4 +1,18 @@
+# Python environments
 .venv/
+.venv*/
 .env
 __pycache__/
+*.pyc
+.pytest_cache/
 .ipynb_checkpoints/
+
+# Editor settings
+.vscode/
+.DS_Store
+
+# Phase 1: large public datasets are fetched by ingestion scripts, never committed.
+# Their provenance (URL, version, licence, sha256) is committed under data/manifests/.
+data/raw/*/
+!data/raw/csv/
+data/interim/
