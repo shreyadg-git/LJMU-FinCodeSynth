@@ -22,6 +22,8 @@ class NormalizeTests(unittest.TestCase):
         self.assertIn("'GBP'", n)
         self.assertFalse(n.endswith(";"))
         self.assertEqual(n, normalize.sql_norm("SELECT  Region,\n sum(Net) FROM Sales WHERE Currency = 'GBP'"))
+        self.assertEqual(normalize.sql_norm("select count(*) from t"), normalize.sql_norm("SELECT COUNT(*) FROM t"))
+        self.assertNotEqual(normalize.sql_norm("SELECT a FROM t"), normalize.sql_norm("SELECT A FROM t"))
 
     def test_code_shape_masks_dates_then_numbers(self):
         s = normalize.code_shape("WHERE d BETWEEN '2024-01-01' AND '2024-02-28' LIMIT 5 -- col2")

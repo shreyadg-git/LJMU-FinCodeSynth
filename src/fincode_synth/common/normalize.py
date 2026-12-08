@@ -53,14 +53,34 @@ def collapse_ws(text: str) -> str:
 
 
 # --------------------------------------------------------------------------------------- SQL
+def _upper_function_names(text: str) -> str:
+    """Upper-case function names (an identifier immediately followed by ``(``), e.g. ``count(*)``
+    → ``COUNT(*)``. SQL function names are case-insensitive, so this folds a pure-formatting
+    difference; column/table identifiers and literals are untouched."""
+    if _sql_tokenize is None:  # pragma: no cover
+        return text
+    toks = list(_sql_tokenize(text))
+    out = []
+    for i, (tt, v) in enumerate(toks):
+        if tt in _T.Name and tt not in _T.Name.Builtin:
+            j = i + 1
+            while j < len(toks) and (toks[j][0] in _T.Whitespace or toks[j][0] is _T.Newline):
+                j += 1
+            if j < len(toks) and toks[j][1] == "(":
+                v = v.upper()
+        out.append(v)
+    return "".join(out)
+
+
 @lru_cache(maxsize=200_000)
 def sql_norm(code: str) -> str:
-    """SQL ``code_norm``: keywords upper-cased, comments stripped, whitespace collapsed,
-    trailing ``;`` removed. Identifiers and literals keep their case."""
+    """SQL ``code_norm``: keywords and function names upper-cased, comments stripped, whitespace
+    collapsed, trailing ``;`` removed. Column/table identifiers and literals keep their case."""
     text = code
     if sqlparse is not None:
         try:
             text = sqlparse.format(code, keyword_case="upper", strip_comments=True, reindent=False)
+            text = _upper_function_names(text)
         except Exception:  # pragma: no cover - sqlparse is very permissive
             text = code
     text = collapse_ws(text)

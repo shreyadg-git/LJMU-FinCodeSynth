@@ -52,7 +52,7 @@ Implemented in `fincode_synth.common.normalize` and `fincode_synth.common.keys`.
 | `record_id` | the record identifier (`id` in v1, `task_id` in v2) |
 | `content_without_id` | canonical JSON of the record minus its identifier |
 | `code_exact` | the reference code string, byte for byte |
-| `code_norm` | SQL: `sqlparse.format(code, keyword_case="upper", strip_comments=True, reindent=False)` with whitespace collapsed and trailing `;` removed. Python: `ast.dump(ast.parse(code))` (formatting and comments removed) |
+| `code_norm` | SQL: `sqlparse.format(code, keyword_case="upper", strip_comments=True, reindent=False)`, function names (identifier followed by `(`) upper-cased, whitespace collapsed and trailing `;` removed. Python: `ast.dump(ast.parse(code))` (formatting and comments removed) |
 | `code_shape` | `code_exact` with ISO dates `\d{4}-\d{2}-\d{2}` → `<DATE>`, then numbers `(?<![A-Za-z_])\d+(?:\.\d+)?` → `<NUM>`, then whitespace collapsed. (Matches the Phase 1A definition: masks numeric and ISO-date literals, preserves everything else.) |
 | `code_skeleton` | `code_shape` with string literals also masked (`'…'`/`"…"` → `<STR>`) |
 | `code_struct` | operation skeleton: SQL – keywords/operators kept, identifiers → `<ID>`, literals masked; Python – AST node-type sequence with identifiers and constants masked |

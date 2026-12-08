@@ -979,7 +979,17 @@ def _t_posting_controls(f: SpecFactory) -> None:
                                                         f"Columns: {ctext}.",
                                      "violations_by_source": f"Line-integrity exceptions by journal source system. "
                                                              f"Columns: {ctext}."}[kind],
-            "compound": f"Restrict to posted journals, test each line against the rule, and output {ctext}.",
+            # each compound variant names its rule explicitly: a generic "the rule" made two families
+            # (non_postable / unknown_account) share an identical prompt with different answers
+            "compound": {"one_sided": f"Restrict to posted journals, test each line against the one-sided rule "
+                                      f"(exactly one positive amount), and output the violating {ctext}.",
+                         "non_postable": f"Restrict to posted journals, join each line to the chart of accounts, keep "
+                                         f"lines whose account is not postable (a header account), and output {ctext}.",
+                         "unknown_account": f"Restrict to posted journals, look each line's account_code up in the "
+                                            f"chart of accounts, keep codes that are missing, and output {ctext}.",
+                         "violations_by_source": f"Restrict to posted journals, flag lines breaking the one-sided rule "
+                                                 f"(exactly one positive amount), then count them by journal source "
+                                                 f"with distinct journals affected: {ctext}."}[kind],
         }
         f.add(template="posting_controls", task_type=f"posting_control_{kind}", category="validation",
               difficulty="basic" if kind != "violations_by_source" else "intermediate", tables=tables, texts=texts,
