@@ -63,8 +63,9 @@ Implemented in `fincode_synth.common.normalize` and `fincode_synth.common.keys`.
 | `schema_id` | declared schema identifier |
 | `generator_family` | v1: exact generator template recovered by replaying the seed-42 generator with a recording RNG (`fincode_synth.audit.v1_lineage`); v2: `template_family_id` |
 
-Near-duplicates: character 5-gram MinHash (128 permutations, stdlib `hashlib.blake2b` seeded
-hashes) with LSH banding, confirmed by exact Jaccard ≥ 0.9 on intents and ≥ 0.9 on `code_norm`.
+Near-duplicates: character 5-gram MinHash (128 permutations: `hashlib.blake2b` base hash, then
+`(a·h + b) mod (2³¹−1)` universal permutations vectorised with numpy) with LSH banding, every
+candidate pair confirmed by exact shingle Jaccard ≥ 0.9 on intents and ≥ 0.9 on `code_norm`.
 
 ## 5. Sandboxed execution (used by 1A, 1C, 1D, 1E)
 
@@ -120,7 +121,7 @@ JSON Schema: `configs/record_schema_v2.json`; validator: `fincode_synth.common.r
 
 ```json
 {
-  "task_id": "FCS2-<SRC>-<DOMAIN>-<n>-<LANG>",
+  "task_id": "FCS2-<SRC>-<DOMAIN>-<n>-<variant:02d>-<SQL|PY>",
   "task_family_id": "FCS2-<SRC>-<DOMAIN>-<n>",
   "template_family_id": "<source-or-generator template>",
   "dataset_version": "2.0.0",
@@ -152,6 +153,10 @@ JSON Schema: `configs/record_schema_v2.json`; validator: `fincode_synth.common.r
   "eval_slices": []
 }
 ```
+Task framework: `fincode_synth.tasks` (`fixtures.py` typed fixtures → CSV + SQLite with PK/FK/CHECK;
+`spec.py` `TaskSpec` = one task family; `build.py` validates every reference against an
+independent oracle on every fixture and emits one record per language × intent variant).
+
 Model inputs may contain only `intent.text`, `schema` and `schema.business_context`.
 `reference`, `tests`, `contract` and `validation` must never enter a prompt.
 
