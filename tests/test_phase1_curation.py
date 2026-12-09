@@ -285,6 +285,25 @@ class SplitAndLeakageTests(unittest.TestCase):
         self.assertTrue(any("file hash mismatch" in p for p in problems))
         self.assertTrue(any(recs[0]["task_id"] in p for p in problems))
 
+    def test_freeze_verify_detects_internal_fixture_drift(self):
+        root = Path(self.tmp.name)
+        tasks = root / "syn" / "tasks.jsonl"
+        (root / "syn" / "fixtures" / "db_a__clean").mkdir(parents=True)
+        tasks.write_text("{}\n")
+        fixture = root / "syn" / "fixtures" / "db_a__clean" / "t.csv"
+        fixture.write_text("a\n1\n")
+        self.cfg.splits["inputs"]["synthetic_v2"] = str(tasks)
+        man = freeze.freeze(self.items, self.cfg, log=lambda *_: None, rebuild=False)["manifest"]
+        self.assertEqual(set(man["inputs_sha256"]), {"syn/tasks.jsonl", "syn/fixtures/db_a__clean/t.csv"})
+        curated = Path(self.cfg.splits["output"]["curated_dir"])
+        self.assertEqual(freeze.verify(self.cfg, curated, require_inputs=True, log=lambda *_: None), [])
+        fixture.write_text("a\n2\n")
+        problems = freeze.verify(self.cfg, curated, log=lambda *_: None)
+        self.assertTrue(any("internal input changed" in p and "t.csv" in p for p in problems))
+        fixture.unlink()
+        self.assertEqual(freeze.verify(self.cfg, curated, log=lambda *_: None), [])  # missing tolerated by default
+        self.assertTrue(freeze.verify(self.cfg, curated, require_inputs=True, log=lambda *_: None))
+
     def test_freeze_is_byte_deterministic(self):
         freeze.freeze(self.items, self.cfg, log=lambda *_: None)
         curated = Path(self.cfg.splits["output"]["curated_dir"])
@@ -312,6 +331,37 @@ class GzipTests(unittest.TestCase):
             self.assertEqual(b1[3] & 0x08, 0)  # no FNAME field
             self.assertEqual([json.loads(x) for x in gzip.decompress(b1).decode().splitlines()], recs)
             self.assertEqual(list(freeze.iter_gz_jsonl(p1)), recs)
+
+
+class FrozenRecordSchemaTests(unittest.TestCase):
+    """Every frozen record satisfies both the published JSON Schema and ``validate_record``."""
+
+    def test_frozen_records_match_published_json_schema(self):
+        try:
+            import jsonschema
+        except ImportError:  # pragma: no cover - jsonschema ships with nbformat
+            self.skipTest("jsonschema not installed")
+        from fincode_synth.common.records import validate_record
+        from fincode_synth.curation.load import iter_curated, load_manifest
+
+        root = Path(__file__).resolve().parents[1]
+        try:
+            load_manifest()
+        except FileNotFoundError:
+            self.skipTest("curated corpus not built")
+        schema = json.loads((root / "configs" / "record_schema_v2.json").read_text(encoding="utf-8"))
+        validator = jsonschema.Draft202012Validator(schema)
+        try:
+            records = list(iter_curated(include_external=True))
+        except FileNotFoundError:  # external records are rebuilt locally from data/interim
+            records = list(iter_curated(include_external=False))
+        self.assertTrue(records)
+        bad = {}
+        for rec in records:
+            errs = [e.message for e in validator.iter_errors(rec)] + validate_record(rec)
+            if errs:
+                bad[rec["task_id"]] = errs[:2]
+        self.assertEqual(bad, {}, f"{len(bad)} records invalid, e.g. {list(bad.items())[:3]}")
 
 
 if __name__ == "__main__":

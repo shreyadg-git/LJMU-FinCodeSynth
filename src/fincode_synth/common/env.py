@@ -38,8 +38,13 @@ def _version(mod_name: str) -> str | None:
     return str(getattr(mod, "__version__", "unknown"))
 
 
+CODE_PATHS = ("src", "configs", "tests", "requirements.txt", "requirements-phase1.txt", "pyproject.toml")
+
+
 def git_info(root: str | Path | None = None) -> dict[str, Any]:
-    """Return ``{"commit", "branch", "dirty"}`` for the repository, or ``None`` values if git fails."""
+    """Return ``{"commit", "branch", "dirty", "code_dirty"}`` for the repository (``None`` values if git
+    fails). ``dirty`` covers every tracked file; ``code_dirty`` only the code and configuration
+    (:data:`CODE_PATHS`), so regenerated data outputs do not mask which code produced them."""
     cwd = str(root or repo_root())
 
     def _run(*args: str) -> str | None:
@@ -52,7 +57,9 @@ def git_info(root: str | Path | None = None) -> dict[str, Any]:
     commit = _run("rev-parse", "HEAD")
     branch = _run("rev-parse", "--abbrev-ref", "HEAD")
     status = _run("status", "--porcelain", "--untracked-files=no")
-    return {"commit": commit, "branch": branch, "dirty": None if status is None else bool(status)}
+    code_status = _run("status", "--porcelain", "--untracked-files=no", "--", *CODE_PATHS)
+    return {"commit": commit, "branch": branch, "dirty": None if status is None else bool(status),
+            "code_dirty": None if code_status is None else bool(code_status)}
 
 
 def environment(seed: int | None = None, root: str | Path | None = None) -> dict[str, Any]:

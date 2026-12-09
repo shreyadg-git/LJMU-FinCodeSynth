@@ -11,9 +11,10 @@ Layout of ``data/curated/v2.0/`` (commit-friendly):
   partition, slices, group, flags, compact gate vector, SHA-256 of the curated record and of the
   source record). :func:`rebuild_external` reconstructs those records deterministically from the
   git-ignored ``data/interim`` into the git-ignored ``_external/`` directory and checks every hash;
-* ``FROZEN_MANIFEST.json`` – dataset version, configuration hashes, per-file SHA-256, per-slice
-  ``[task_id, record SHA-256]`` lists, counts by corpus/partition/language/domain/category/difficulty,
-  and the environment. ``content_sha256`` covers everything except the environment block.
+* ``FROZEN_MANIFEST.json`` – dataset version, configuration hashes, hashes of the internal inputs the
+  expected outputs depend on (``inputs_sha256``: tasks.jsonl and fixture files), per-file SHA-256,
+  per-slice ``[task_id, record SHA-256]`` lists, counts by corpus/partition/language/domain/category/
+  difficulty, and the environment. ``content_sha256`` covers everything except the environment block.
 
 ``python -m fincode_synth.curation.freeze --verify`` recomputes every hash and fails on any change;
 ``--rebuild-external`` regenerates ``_external/`` (add ``--verify`` to also check it).
@@ -31,9 +32,10 @@ from typing import Any, Callable, Iterable, Iterator, Mapping, Sequence
 
 from ..common.env import environment
 from ..common.io import canonical_json, sha256_file, write_json, write_text
+from ..common.keys import record_keys
 from .config import Config, config_hashes, load_config
 from .gates import GATES, gate_vector, gates_from_vector
-from .inputs import EXTERNAL_SOURCES, source_path
+from .inputs import EXTERNAL_SOURCES, INTERNAL_SOURCES, source_path
 from .items import Item, stream_records
 from .leakage import EVAL_SLICES
 
@@ -79,8 +81,14 @@ def curation_block(it: Item, cfg: Config) -> dict[str, Any]:
 def curate_record(rec: Mapping[str, Any], block: Mapping[str, Any]) -> dict[str, Any]:
     """The curated record: the source record with ``split`` / ``eval_slices`` filled and a
     ``curation`` block; the generator's own ``eval_slices`` tags move to ``curation.source_eval_tags``.
+    Stored ``keys`` are recomputed with the current :func:`common.keys.record_keys` (same key names),
+    so records ingested before a normalisation fix never carry stale digests.
     A pure function of (source record, block), so external records can be rebuilt bit-identically."""
     out = dict(rec)
+    stored = rec.get("keys")
+    if isinstance(stored, Mapping) and stored:
+        fresh = record_keys(rec)
+        out["keys"] = {k: fresh.get(k, v) for k, v in stored.items()}
     out["split"] = block["partition"]
     out["eval_slices"] = list(block["slices"])
     out["curation"] = {**dict(block), "source_eval_tags": sorted(rec.get("eval_slices") or [])}
@@ -194,6 +202,22 @@ def _manifest_core_sha(man: Mapping[str, Any]) -> str:
     return hashlib.sha256(canonical_json(core).encode("utf-8")).hexdigest()
 
 
+def input_hashes(cfg: Config) -> dict[str, str]:
+    """SHA-256 of every internal input the frozen expected outputs depend on: each internal
+    ``tasks.jsonl`` and every file of its ``fixtures/`` tree (CSV, SQLite, fixture.json). They are
+    git-ignored build outputs, so the manifest pins them and :func:`verify` detects fixture drift."""
+    out: dict[str, str] = {}
+    for source in INTERNAL_SOURCES:
+        for path in source_path(cfg, source):
+            if not path.exists():
+                continue
+            out[path.relative_to(cfg.root).as_posix()] = sha256_file(path)
+            for p in sorted((path.parent / "fixtures").rglob("*")):
+                if p.is_file() and not p.name.startswith("."):
+                    out[p.relative_to(cfg.root).as_posix()] = sha256_file(p)
+    return dict(sorted(out.items()))
+
+
 def freeze(items: Sequence[Item], cfg: Config, *, log: Callable[[str], None] = print,
            rebuild: bool = True) -> dict[str, Any]:
     """Write ``data/curated/v2.0`` from the curated items (see module docstring)."""
@@ -276,6 +300,7 @@ def freeze(items: Sequence[Item], cfg: Config, *, log: Callable[[str], None] = p
         "dataset_version": cfg.splits["dataset_version"],
         "seed": cfg.seed,
         "config_sha256": config_hashes(cfg.root),
+        "inputs_sha256": input_hashes(cfg),
         "gate_order": list(GATES),
         "outcome_codes": dict(codes),
         "files": files,
@@ -303,9 +328,13 @@ def freeze(items: Sequence[Item], cfg: Config, *, log: Callable[[str], None] = p
 
 
 # ------------------------------------------------------------------------------------ verify
-def verify(cfg: Config, curated: Path | None = None, *, external: bool = False,
+def verify(cfg: Config, curated: Path | None = None, *, external: bool = False, require_inputs: bool = False,
            log: Callable[[str], None] = print) -> list[str]:
-    """Recompute every hash of a frozen release; returns a list of problems (empty = intact)."""
+    """Recompute every hash of a frozen release; returns a list of problems (empty = intact).
+
+    Internal inputs (``inputs_sha256``: tasks.jsonl and fixtures) are git-ignored build outputs: a
+    present file whose hash differs is always a problem; missing files are a problem only with
+    ``require_inputs`` (a fresh clone has not regenerated them yet)."""
     curated = curated or cfg.path(cfg.splits["output"]["curated_dir"])
     problems: list[str] = []
     mpath = curated / MANIFEST
@@ -318,6 +347,18 @@ def verify(cfg: Config, curated: Path | None = None, *, external: bool = False,
     for rel, sha in (man.get("config_sha256") or {}).items():
         if now.get(rel) != sha:
             problems.append(f"config changed since freeze: {rel}")
+    missing_inputs = 0
+    for rel, sha in (man.get("inputs_sha256") or {}).items():
+        p = cfg.root / rel
+        if not p.exists():
+            missing_inputs += 1
+            if require_inputs:
+                problems.append(f"internal input missing: {rel}")
+        elif sha256_file(p) != sha:
+            problems.append(f"internal input changed since freeze: {rel}")
+    if missing_inputs:
+        log(f"[verify] {missing_inputs} internal input file(s) not present (regenerate with "
+            "synthetic_v2.generate / paired.generate to check them)")
     listed = set(man["files"])
     present = {p.relative_to(curated).as_posix() for p in curated.rglob("*") if p.is_file()
                and p.name != MANIFEST and not p.relative_to(curated).as_posix().startswith(EXTERNAL_DIR + "/")}
@@ -382,6 +423,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--verify", action="store_true", help="recompute every hash; non-zero exit on any change")
     ap.add_argument("--rebuild-external", action="store_true", help="rebuild _external/ from data/interim")
     ap.add_argument("--external", action="store_true", help="with --verify: also re-derive external records")
+    ap.add_argument("--require-inputs", action="store_true",
+                    help="with --verify: fail when pinned internal tasks/fixtures are missing (not only when changed)")
     ap.add_argument("--curated", type=Path, default=None)
     a = ap.parse_args(argv)
     cfg = load_config()
@@ -390,7 +433,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         res = rebuild_external(cfg, a.curated, write=True)
         rc |= int(bool(res["missing"] or res["sha_mismatch"]))
     if a.verify:
-        problems = verify(cfg, a.curated, external=a.external or a.rebuild_external)
+        problems = verify(cfg, a.curated, external=a.external or a.rebuild_external, require_inputs=a.require_inputs)
         for p in problems[:50]:
             print("  -", p)
         rc |= int(bool(problems))

@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Sequence
 
 from . import dedup, freeze as freeze_mod, gates, leakage, split
+from ..common.env import git_info
 from .config import load_config, write_sources
 from .inputs import load_inputs
 from .reports import Funnel, write_reports
@@ -26,8 +27,12 @@ __all__ = ["main", "run"]
 
 
 def run(*, paired: Sequence[Path] | None = None, reverify: bool = True, do_freeze: bool = True,
-        log=print) -> int:
+        allow_dirty: bool = False, log=print) -> int:
     t0 = time.time()
+    if do_freeze and not allow_dirty and git_info().get("code_dirty"):
+        log("[run] code or configuration has uncommitted changes - refusing to freeze "
+            "(commit first so the manifest identifies the code, or pass --allow-dirty)")
+        return 4
     write_sources()  # regenerate the merged registry from configs/sources/*.yaml (byte-stable)
     cfg = load_config()
     items, stats = load_inputs(cfg, paired=paired, reverify=reverify, log=log)
@@ -62,7 +67,7 @@ def run(*, paired: Sequence[Path] | None = None, reverify: bool = True, do_freez
     if do_freeze:
         fr = freeze_mod.freeze(items, cfg, log=log)
         manifest, rebuild = fr["manifest"], fr.get("rebuild")
-        problems = freeze_mod.verify(cfg, external=False, log=log)
+        problems = freeze_mod.verify(cfg, external=False, require_inputs=True, log=log)
         if problems:
             rc = 3
     write_reports(items, cfg, stats=stats, funnel=funnel, stages=stages, leak_rows=rows, manifest=manifest,
@@ -83,9 +88,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--no-paired", action="store_true", help="ignore paired inputs")
     ap.add_argument("--no-reverify", action="store_true", help="trust recorded internal gate outcomes (no re-execution)")
     ap.add_argument("--no-freeze", action="store_true", help="stop after leakage verification and reports")
+    ap.add_argument("--allow-dirty", action="store_true",
+                    help="freeze even when src/ or configs/ have uncommitted changes (recorded as code_dirty)")
     a = ap.parse_args(argv)
     paired = [] if a.no_paired else a.paired
-    return run(paired=paired, reverify=not a.no_reverify, do_freeze=not a.no_freeze)
+    return run(paired=paired, reverify=not a.no_reverify, do_freeze=not a.no_freeze, allow_dirty=a.allow_dirty)
 
 
 if __name__ == "__main__":

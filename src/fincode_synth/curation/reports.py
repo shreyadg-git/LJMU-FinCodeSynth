@@ -389,12 +389,14 @@ running it twice yields byte-identical curated files.
 
 ## 3. Quality gates
 
-Each record receives an outcome for each of the eleven gates of DESIGN.md §7, plus a twelfth `deterministic` gate:
+Each record receives an outcome for each of the {len(GATES)} gates of DESIGN.md §7 (including `deterministic` and
+`label_grounding`, the check that every label a reference writes into its output is stated in the model input):
 `pass`, `fail`, `not_verified` (the check could not be run with the available evidence) or `not_applicable`.
 Two profiles decide what is acceptable. The **internal** profile (synthetic v2, paired) requires `pass` on every
 gate. The **external** profile (benchmarks) requires `pass` for provenance, syntax, metadata completeness,
 reproducibility, duplicate and leakage control. It accepts `not_verified` for execution, financial correctness,
-ground truth and non-degeneracy, and `not_applicable` for schema validity of placeholder schemas. The
+ground truth and non-degeneracy, and `not_applicable` for schema validity of placeholder schemas and for label
+grounding (published benchmark text is used unchanged). The
 `deterministic` gate (reference uses `CURRENT_DATE`, `'now'`, `RANDOM()`, `.now()`, unseeded sampling, …) must pass
 in validation and every test slice; in training it is allowed but flagged (`nondeterministic_reference`;
 {finch_flag:,} curated FINCH training records carry it).
@@ -441,7 +443,8 @@ the evidence behind each outcome, such as `reexecuted`, `explain`, or `recorded`
   {grp.get('near_duplicate_code_links', 0):,} code links. Near-duplicates are **merged into one group**, not dropped. Together with
   {grp.get('exact_code_norm_merges', 0):,} shared-`code_norm` merges, {grp.get('families', 0):,} task families form
   {grp.get('groups', 0):,} groups ({grp.get('multi_family_groups', 0):,} with more than one family; largest
-  {grp.get('max_families_per_group', 0)} families).
+  {grp.get('max_families_per_group', 0)} families). These are **pre-partition** counts: the partition step later
+  removes the records listed in section 5, so the frozen corpus holds slightly fewer families and groups.
 
 Funnel by source (records kept after each stage):
 
