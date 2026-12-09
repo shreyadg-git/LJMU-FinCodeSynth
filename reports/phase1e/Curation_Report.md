@@ -38,12 +38,14 @@ running it twice yields byte-identical curated files.
 
 ## 3. Quality gates
 
-Each record receives an outcome for each of the eleven gates of DESIGN.md §7, plus a twelfth `deterministic` gate:
+Each record receives an outcome for each of the 13 gates of DESIGN.md §7 (including `deterministic` and
+`label_grounding`, the check that every label a reference writes into its output is stated in the model input):
 `pass`, `fail`, `not_verified` (the check could not be run with the available evidence) or `not_applicable`.
 Two profiles decide what is acceptable. The **internal** profile (synthetic v2, paired) requires `pass` on every
 gate. The **external** profile (benchmarks) requires `pass` for provenance, syntax, metadata completeness,
 reproducibility, duplicate and leakage control. It accepts `not_verified` for execution, financial correctness,
-ground truth and non-degeneracy, and `not_applicable` for schema validity of placeholder schemas. The
+ground truth and non-degeneracy, and `not_applicable` for schema validity of placeholder schemas and for label
+grounding (published benchmark text is used unchanged). The
 `deterministic` gate (reference uses `CURRENT_DATE`, `'now'`, `RANDOM()`, `.now()`, unseeded sampling, …) must pass
 in validation and every test slice; in training it is allowed but flagged (`nondeterministic_reference`;
 956 curated FINCH training records carry it).
@@ -64,6 +66,7 @@ Execution is therefore recorded honestly as `not_verified`, never as `pass`. Gat
 | financial_correctness | 5,932 | 11,736 | 8,905 | 0 |
 | ground_truth | 5,932 | 20,133 | 508 | 0 |
 | non_degenerate | 5,932 | 20,133 | 508 | 0 |
+| label_grounding | 5,932 | 0 | 20,641 | 0 |
 | deterministic | 25,615 | 0 | 0 | 958 |
 | duplicate_control | 26,573 | 0 | 0 | 0 |
 | leakage_control | 26,573 | 0 | 0 | 0 |
@@ -103,7 +106,8 @@ the evidence behind each outcome, such as `reexecuted`, `explain`, or `recorded`
   978 code links. Near-duplicates are **merged into one group**, not dropped. Together with
   4,767 shared-`code_norm` merges, 21,439 task families form
   15,509 groups (4,979 with more than one family; largest
-  25 families).
+  25 families). These are **pre-partition** counts: the partition step later
+  removes the records listed in section 5, so the frozen corpus holds slightly fewer families and groups.
 
 Funnel by source (records kept after each stage):
 
@@ -185,7 +189,7 @@ database/schema, template); and the cross-language rule. **613 checks were run; 
 
 ## 7. Frozen release
 
-`data/curated/v2.0/` holds 18 files (11.7 MB, all committable):
+`data/curated/v2.0/` holds 18 files (11.9 MB, all committable):
 * our own records as deterministic gzip JSONL (`mtime=0`, sorted by `task_id`, full v2 records plus a `curation`
   block with partition, pool, slices, group and tri-state gate outcomes);
 * view id lists;
@@ -196,7 +200,7 @@ database/schema, template); and the cross-language rule. **613 checks were run; 
 git-ignored `_external/` (this run: 20,641 records,
 0 hash mismatches). `FROZEN_MANIFEST.json` records the
 configuration hashes, per-file SHA-256, per-slice `[task_id, record SHA-256]` lists and counts; `freeze --verify`
-fails on any changed byte, record, id or configuration. `content_sha256` = `52bd2654c7b244216c0e87204267310dfa825a2050c037344ab953c9a2159f25`.
+fails on any changed byte, record, id or configuration. `content_sha256` = `92e475e8cd410f6bdd13366cd0d55656c71e5e1fd1018972463d1008f39ce53b`.
 
 Final corpus (26,573 curated records):
 
