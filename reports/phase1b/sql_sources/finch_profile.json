@@ -766,73 +766,55 @@
       {
         "db_id": "retails",
         "id": 528,
-        "question": "When was the order with the highest amount of total price shipped?",
-        "split": "train",
-        "sql": "SELECT t2.l_shipdate FROM orders AS t1 INNER JOIN lineitem AS t2 ON t1.o_orderkey = t2.l_orderkey ORDER BY t1.o_totalprice DESC LIMIT 1"
+        "split": "train"
       },
       {
         "db_id": "retails",
         "id": 563,
-        "question": "Give the phone number of the customer with the highest account balance.",
-        "split": "train",
-        "sql": "SELECT c_phone FROM customer ORDER BY c_acctbal DESC LIMIT 1"
+        "split": "train"
       },
       {
         "db_id": "retails",
         "id": 682,
-        "question": "How many parts have a jumbo case container?",
-        "split": "train",
-        "sql": "SELECT COUNT(p_partkey) FROM part WHERE p_container = 'jumbo case'"
+        "split": "train"
       }
     ],
     "bull": [
       {
         "db_id": "ccks_macro",
         "id": 3200,
-        "question": "What is the total retail sales of consumer goods in our state-owned units in recent years?",
-        "split": "train",
-        "sql": "SELECT stateownedunits FROM ed_retailvalueofscgoods"
+        "split": "train"
       },
       {
         "db_id": "ccks_fund",
         "id": 4393,
-        "question": "Xiao Li, look up the unit net value records of funds in our database, including the time and fund code.",
-        "split": "train",
-        "sql": "SELECT enddate, secucode, unitnv FROM mf_netvalue"
+        "split": "train"
       },
       {
         "db_id": "ccks_fund",
         "id": 6118,
-        "question": "What are the funds established in the first quarter of last year?",
-        "split": "train",
-        "sql": "SELECT secuabbr FROM mf_fundarchives WHERE STRFTIME('%y', establishmentdate) = STRFTIME('%y', DATE('now', '-1 year')) AND ROUND(CAST(STRFTIME('%m', establishmentdate) AS REAL) / 3.0 + 0.495) = 1"
+        "split": "train"
       }
     ],
     "spider": [
       {
         "db_id": "real_estate_rentals",
         "id": 1036,
-        "question": "Return the search strings and corresonding time stamps for all user searches, sorted by search string descending.",
-        "split": "test",
-        "sql": "SELECT search_datetime, search_string FROM user_searches ORDER BY search_string DESC"
+        "split": "test"
       },
       {
         "db_id": "real_estate_rentals",
         "id": 1074,
-        "question": "What search strings were entered by users who do not own any properties?",
-        "split": "test",
-        "sql": "SELECT search_string FROM user_searches EXCEPT SELECT t1.search_string FROM user_searches AS t1 JOIN properties AS t2 ON t1.user_id = t2.owner_user_id"
+        "split": "test"
       },
       {
         "db_id": "coffee_shop",
         "id": 1157,
-        "question": "How many members have the black membership card?",
-        "split": "train",
-        "sql": "SELECT COUNT(*) FROM member WHERE membership_card = 'black'"
+        "split": "train"
       }
     ]
   },
-  "samples_note": "Quoted for format documentation only (attribution: see manifest citation). BookSQL-origin samples omitted: upstream gate forbids re-sharing.",
+  "samples_note": "Sample rows listed by id only: FINCH content is not redistributed (CC BY-NC 4.0, may_redistribute false); BookSQL-origin samples omitted (upstream gate forbids re-sharing). Look ids up in the local FINCH copy.",
   "source": "finch",
   "source_difficulty_labels": {
     "_all": {

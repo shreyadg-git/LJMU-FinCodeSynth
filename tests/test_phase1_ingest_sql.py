@@ -144,9 +144,9 @@ class FinchTransformTests(unittest.TestCase):
     def test_transform_produces_valid_v2_records_and_rejections(self):
         rows = [
             {"question_id": 1, "db_id": "financial", "db_name": "bird", "partition": "dev", "difficulty": "easy",
-             "question": " How many accounts are in East Bohemia opened in 1996? ",
+             "question": " How many accounts in the Northern district were opened in 1996? ",
              "SQL": "SELECT COUNT(t2.account_id) FROM district AS t1 JOIN account AS t2 ON t1.district_id = "
-                    "t2.district_id WHERE t1.a3 = 'east bohemia' AND STRFTIME('%y', t2.date) = '1996'"},
+                    "t2.district_id WHERE t1.a3 = 'northern district' AND STRFTIME('%y', t2.date) = '1996'"},
             {"question_id": 2, "db_id": "financial", "db_name": "bird", "partition": "train", "difficulty": "easy",
              "question": "Which accounts are in 中 region?", "SQL": "SELECT account_id FROM account"},
             {"question_id": 3, "db_id": "financial", "db_name": "bird", "partition": "train", "difficulty": "easy",
@@ -166,7 +166,7 @@ class FinchTransformTests(unittest.TestCase):
         r1 = next(r for r in records if r["source"]["source_record_id"] == "1")
         self.assertEqual(r1["task_id"], "FCS2-FINCH-BANKING-000001-01-SQL")
         self.assertEqual(r1["task_family_id"], "FCS2-FINCH-BANKING-000001")
-        self.assertEqual(r1["intent"]["text"], "How many accounts are in East Bohemia opened in 1996?")
+        self.assertEqual(r1["intent"]["text"], "How many accounts in the Northern district were opened in 1996?")
         self.assertIn("'%Y'", r1["reference"]["code"])
         self.assertIn("'%y'", r1["reference"]["source_code"])
         self.assertTrue(r1["validation"]["exec_ok"])

@@ -576,11 +576,15 @@ def cmd_profile(args: argparse.Namespace) -> int:
     items = [{"id": int(r["question_id"]), "question": r["question"], "sql": r["SQL"], "group": r["db_name"],
               "split": r["partition"], "db_id": r["db_id"], "difficulty_label": r["difficulty"]} for r in rows]
     prof = profile_source(SOURCE_ID, items, samples_per_group=3, seed=args.seed)
-    # BookSQL's upstream access gate forbids re-sharing its content, so no BookSQL-origin rows are
-    # quoted in committed reports (counts and statistics only).
-    if isinstance(prof.get("samples"), dict) and prof["samples"].pop("book_sql", None) is not None:
-        prof["samples_note"] = (prof.get("samples_note", "") + " BookSQL-origin samples omitted: upstream gate "
-                                "forbids re-sharing.").strip()
+    # FINCH may not be redistributed (data/manifests/finch.json) and BookSQL's upstream access gate
+    # forbids re-sharing its content, so committed reports list sample rows by id only.
+    if isinstance(prof.get("samples"), dict):
+        prof["samples"].pop("book_sql", None)
+        prof["samples"] = {g: [{k: s.get(k) for k in ("id", "db_id", "split")} for s in lst]
+                           for g, lst in prof["samples"].items()}
+        prof["samples_note"] = ("Sample rows listed by id only: FINCH content is not redistributed (CC BY-NC 4.0, "
+                                "may_redistribute false); BookSQL-origin samples omitted (upstream gate forbids "
+                                "re-sharing). Look ids up in the local FINCH copy.")
     prof["fields"] = {"finch_dataset.json": sorted(rows[0].keys()),
                       "database_schemas.yaml": ["database", "<db>.<table>.columns_info[column_name,column_type,primary_key]",
                                                 "<db>.<table>.foreign_keys[column_name,table_name]"]}
