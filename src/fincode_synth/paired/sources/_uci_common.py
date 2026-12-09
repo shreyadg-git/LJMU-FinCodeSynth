@@ -290,6 +290,13 @@ class UciFactory:
         full_contract = {"output_grain": [], "measures": [], "units": "GBP", "currency_basis": "GBP",
                          "revenue_basis": None, "order_matters": bool((compare or {}).get("order_matters")),
                          **contract}
+        # The rule texts are part of the model input (as for SEC): a variant that says "the house ranking
+        # rule" or "the usual way" must be resolvable from what the model sees, not from rule ids alone.
+        ctx = {**self.base_context, **(context or {})}
+        ctx["definitions"] = {
+            **{rid: f"{self.rules[rid]['term']}: {self.rules[rid]['definition']}" for rid in sorted(set(rule_ids))},
+            **dict((context or {}).get("definitions") or {}),
+        }
         spec = TaskSpec(
             family_id=fam, template_id=tid, domain="retail", task_type=task_type, task_category=category,
             difficulty=difficulty, tables=list(tables), variants=self.variants(texts), oracle=oracle,
@@ -297,7 +304,7 @@ class UciFactory:
             pandas=pandas.strip() + "\n", corpus_base="paired_financial", source=dict(self.source),
             contract=full_contract, compare=dict(compare or {}), rule_ids=sorted(set(rule_ids)),
             eval_tags=["paired_real_world"] + (["financial_edge_case"] if edge else []),
-            business_context={**self.base_context, **(context or {})}, allow_degenerate=allow_degenerate,
+            business_context=ctx, allow_degenerate=allow_degenerate,
             lineage={"template_id": tid, "params": dict(params),
                      "transformations": ["real_data_fixture", "template_instantiation", "paraphrase_variants",
                                          "independent_oracle_validation"]},

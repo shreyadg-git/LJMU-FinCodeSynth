@@ -14,6 +14,7 @@ from fincode_synth.common.records import model_input, validate_record
 from fincode_synth.execution.py_runner import PythonSandbox
 from fincode_synth.tasks.build import FixtureSet, emit_records, is_degenerate, validate_family
 from fincode_synth.tasks.fixtures import Column, Fixture, Table, materialise
+from fincode_synth.tasks.grounding import ungrounded_labels
 from fincode_synth.tasks.spec import TaskSpec, Variant
 
 COLS = [
@@ -122,6 +123,34 @@ class TaskFrameworkTests(unittest.TestCase):
         self.assertTrue(is_degenerate({"columns": ["n"], "rows": [[0]]}))
         self.assertTrue(is_degenerate({"columns": ["n"], "rows": []}))
         self.assertFalse(is_degenerate({"columns": ["r", "n"], "rows": [["N", 0]]}))
+
+
+class LabelGroundingTests(unittest.TestCase):
+    """Labels a reference writes into its output must be stated in the model input (review finding M2)."""
+
+    SQL = "SELECT region, CASE WHEN total > 100 THEN 'favourable' ELSE 'unfavourable' END AS flag FROM t"
+    TESTS = [{"expected": {"columns": ["region", "flag"], "rows": [["North", "favourable"], ["South", "unfavourable"]]}}]
+    SCHEMA = {"tables": [{"name": "t", "columns": [{"name": "region"}, {"name": "total"}]}], "business_context": {}}
+
+    def test_unstated_labels_are_reported_and_data_values_are_not(self):
+        gaps = ungrounded_labels(self.SQL, "sql", self.TESTS, "Flag each region as good or bad news.", self.SCHEMA)
+        self.assertEqual(gaps, ["favourable", "unfavourable"])  # 'North'/'South' come from data, not literals
+
+    def test_definitions_in_business_context_ground_the_labels(self):
+        schema = {**self.SCHEMA, "business_context": {"definitions": {
+            "flag": "'favourable' when total > 100, otherwise 'unfavourable'"}}}
+        self.assertEqual(ungrounded_labels(self.SQL, "sql", self.TESTS, "Flag each region.", schema), [])
+
+    def test_whole_token_match_and_python_literals(self):
+        code = "result = df.assign(kind=np.where(df['customer_id'].isna(), 'walk-in', 'member'))"
+        tests = [{"expected": {"columns": ["kind"], "rows": [["member"], ["walk-in"]]}}]
+        gaps = ungrounded_labels(code, "python", tests, "Split by membership: walk-in vs the rest.", self.SCHEMA)
+        self.assertEqual(gaps, ["member"])  # 'member' inside 'membership' does not count
+
+    def test_iso_dates_are_exempt(self):
+        sql = "SELECT day, SUM(x) FROM t WHERE day BETWEEN '2024-01-01' AND '2024-01-09' GROUP BY day"
+        tests = [{"expected": {"columns": ["day", "x"], "rows": [["2024-01-09", 1]]}}]
+        self.assertEqual(ungrounded_labels(sql, "sql", tests, "Daily totals month to date.", self.SCHEMA), [])
 
 
 if __name__ == "__main__":

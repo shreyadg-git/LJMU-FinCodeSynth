@@ -796,8 +796,11 @@ def _t_trial_balance(f: SpecFactory) -> None:
                                                    f"Columns: {ctext}.",
                                      "balance_sheet": f"Statement of financial position detail at {d}: closing balances "
                                                       f"by account, normal-side presentation. Columns: {ctext}."}[kind],
-            "compound": f"Keep posted journals dated on or before {d}, join their lines to the chart of accounts, "
-                        f"aggregate debits and credits at the required level, then apply the sign convention: {ctext}.",
+            "compound": (f"Keep posted journals dated on or before {d}, total each account's debits and credits, net "
+                         f"them and place the balance in the debit or the credit column: {ctext}."
+                         if kind == "two_column" else
+                         f"Keep posted journals dated on or before {d}, join their lines to the chart of accounts, "
+                         f"aggregate debits and credits at the required level, then apply the sign convention: {ctext}."),
         }
         if kind in ("account", "type") and d in ("2024-03-31", "2025-03-31", "2023-03-31"):
             texts["ambiguous"] = (f"Pull the year-end trial balance for the fiscal year just closed "
@@ -1133,7 +1136,12 @@ def _t_budget(f: SpecFactory) -> None:
                         "units": "GBP", "currency_basis": "GBP"},
               rule_ids=["ACC-003", "ACC-006", "ACC-008", "ACC-014"], eval_tags=["financial_edge_case"],
               params={"grain": grain, "account_type": atype, "fiscal_year": fy, "periods": list(ps) if ps else None,
-                      "cost_centre": ccf}, context={"as_of_date": as_of} if as_of else None)
+                      "cost_centre": ccf},
+              context={**({"as_of_date": as_of} if as_of else {}),
+                       "definitions": {"variance assessment": (
+                           "variance = actual - budget; assessment is 'on_budget' when |variance| < 0.005, otherwise "
+                           "'unfavourable' for an overspend on expense accounts or a shortfall on revenue accounts and "
+                           "'favourable' for an underspend on expenses or an excess on revenue")}})
 
 
 def _t_pnl(f: SpecFactory) -> None:
@@ -1257,7 +1265,12 @@ def _t_pnl(f: SpecFactory) -> None:
               contract={"output_grain": cols[:1], "measures": cols[1:], "units": "GBP", "currency_basis": "GBP"},
               rule_ids=["ACC-003", "ACC-005", "ACC-006", "ACC-007", "ACC-014"],
               params={"kind": kind, "fiscal_year": fy, "periods": list(ps) if ps else None, "cost_centre": ccf},
-              context={"as_of_date": add_days(f"{fy}-03-31", 20)} if not ps else None)
+              context={**({"as_of_date": add_days(f"{fy}-03-31", 20)} if not ps else {}),
+                       "definitions": {"P&L lines": (
+                           "revenue = credit - debit on revenue accounts; expenses = debit - credit on expense "
+                           "accounts; cost_of_sales = expense lines with pl_line 'cost_of_sales'; operating_expenses "
+                           "= expense lines with pl_line 'operating_expense' or 'finance_cost'; gross_profit = "
+                           "revenue - cost_of_sales; net_profit = revenue - expenses")}})
 
 
 def _t_reversals(f: SpecFactory) -> None:

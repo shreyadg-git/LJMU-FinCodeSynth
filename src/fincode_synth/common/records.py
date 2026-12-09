@@ -23,6 +23,8 @@ STYLES = ("formal", "conversational", "abbreviated", "business_terminology", "am
 AMBIGUITY = ("unambiguous", "resolved_by_context", "requires_clarification")
 GROUND_TRUTH = ("independent_oracle", "hand_derived", "gold_execution", "none")
 ADDITIVITY = ("additive", "semi_additive", "non_additive", "identifier", "attribute", None)
+# None = logical type not recoverable from an external source schema (some FINCH / Spider columns)
+LOGICAL_TYPES = ("text", "integer", "decimal", "date", "datetime", "boolean", None)
 
 MODEL_INPUT_FIELDS = ("intent.text", "schema")  # schema includes schema.business_context
 _TASK_ID = re.compile(r"^FCS2-[A-Z0-9]+-[A-Z0-9_]+-[A-Za-z0-9_.]+-\d{2}-(SQL|PY)$")
@@ -87,6 +89,12 @@ def validate_record(rec: Mapping[str, Any]) -> list[str]:
                 e.append(f"column without name/type in {t.get('name')}")
             if c.get("additivity") not in ADDITIVITY:
                 e.append(f"bad additivity on {t.get('name')}.{c.get('name')}")
+            if "logical_type" in c and c["logical_type"] not in LOGICAL_TYPES:
+                e.append(f"bad logical_type {c['logical_type']!r} on {t.get('name')}.{c.get('name')}")
+    defs = ((rec.get("schema") or {}).get("business_context") or {}).get("definitions")
+    if defs is not None and not (isinstance(defs, Mapping)
+                                 and all(isinstance(k, str) and isinstance(v, str) for k, v in defs.items())):
+        e.append("schema.business_context.definitions must map terms to definition strings")
     if not _req(rec, "reference.code", e):
         e.append("empty reference.code")
     tests = _req(rec, "tests", e)

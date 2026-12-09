@@ -248,9 +248,11 @@ JSON Schema: `configs/record_schema_v2.json`; validator: `fincode_synth.common.r
   "schema": {"schema_id": "", "db_id": "", "tables": [{"name": "", "description": "",
              "columns": [{"name": "", "type": "", "description": "", "unit": "", "nullable": true,
                           "primary_key": false, "foreign_key": null, "allowed_values": null,
+                          "logical_type": "text | integer | decimal | date | datetime | boolean | null",
                           "additivity": "additive | semi_additive | non_additive | identifier | attribute"}]}],
              "joins": [{"left": "t.c", "right": "u.d", "cardinality": "many_to_one"}],
-             "business_context": {"reporting_currency": null, "as_of_date": null, "fiscal_year_start_month": null, "rule_ids": []}},
+             "business_context": {"reporting_currency": null, "as_of_date": null, "fiscal_year_start_month": null, "rule_ids": [],
+                                  "definitions": {"<term>": "<definition text>"}}},
   "reference": {"code": "", "result_variable": "result"},
   "contract": {"output_grain": [], "measures": [], "units": null, "currency_basis": null, "revenue_basis": null, "order_matters": false},
   "tests": [{"fixture_id": "", "expected": {"kind": "frame", "columns": [], "rows": []},
@@ -269,6 +271,12 @@ independent oracle on every fixture and emits one record per language × intent 
 Model inputs may contain only `intent.text`, `schema` and `schema.business_context`.
 `reference`, `tests`, `contract` and `validation` must never enter a prompt.
 
+`logical_type` is `null` only where an external source schema does not reveal a type (some FINCH and Spider
+columns). `business_context.definitions` maps a term to its definition text and is part of the model input: it
+carries the business rules a variant relies on (for UCI and SEC the full text of every cited rule id) and the
+**label vocabulary** of the expected output. `validate_record` enforces both, and every frozen record is tested
+against the JSON Schema (`tests/test_phase1_curation.py`).
+
 `ground_truth` makes the strength of each expected output explicit: `independent_oracle` (computed by
 a separate pure-Python implementation of the business rule), `hand_derived` (small fixture worked
 by hand and asserted in tests), `gold_execution` (executing a benchmark's own gold query – weakest;
@@ -283,8 +291,10 @@ used for external benchmarks only).
 | syntax | SQL compiles in SQLite (`EXPLAIN`), Python parses (`ast`) |
 | execution | reference runs in the sandbox without error, non-truncated |
 | financial_correctness | reference output equals the independent expected output on every fixture |
-| ground_truth | at least one test with `ground_truth` ≠ `gold_execution` for curated finance records |
+| ground_truth | at least one test with `ground_truth` ≠ `gold_execution`; required (`pass`) for internal records (synthetic, paired). External benchmarks without executable databases (FINCH finance SQL) are a weak-label tier: `not_verified` is accepted and recorded |
 | non_degenerate | expected output is not empty / all-null / all-zero unless the task contract says so |
+| label_grounding | every string label the reference writes into its expected output (a string literal of the reference that also occurs in an expected row; ISO dates excepted) is stated as a whole token in the model input – intent or `business_context.definitions` (`tasks.grounding`); enforced by the generators and by 1E; `not_applicable` for external benchmarks |
+| deterministic | the reference does not depend on the clock or randomness; required in validation and test, allowed (flagged) in training |
 | duplicate_control | not an exact duplicate (`prompt_schema`, `code_norm`) of a kept record |
 | leakage_control | no prohibited overlap across partitions (section 8) |
 | metadata_completeness | all mandatory fields populated |

@@ -135,6 +135,7 @@ def run_pipeline(mods: list[Any], out_root: Path, seed: int, *, generator: str, 
     for rep in reports:
         if not all(rep.passed(l) for l in spec_by_id[rep.family_id].languages()):
             rejected.append({"task_family_id": rep.family_id, "gates": rep.gates,
+                             "label_gaps": {l: {str(k): v for k, v in g.items()} for l, g in rep.label_gaps.items() if g},
                              "runs": {l: {f: {k: v for k, v in r.items() if k != "result"} for f, r in fr.items()}
                                       for l, fr in rep.runs.items()},
                              "expected": rep.expected})

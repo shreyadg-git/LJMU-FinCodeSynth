@@ -8,7 +8,8 @@ For every :class:`~fincode_synth.tasks.spec.TaskSpec` and every fixture it lists
 3. the reference output is compared with the expected output using the task's rules.
 
 The per-record ``validation.gates`` cover syntax, schema validity, execution, financial
-correctness (reference == oracle on *every* fixture), ground truth, non-degeneracy, provenance,
+correctness (reference == oracle on *every* fixture), ground truth, non-degeneracy, label grounding
+(every label the reference invents is stated in the model input, :mod:`.grounding`), provenance,
 metadata completeness and reproducibility. Duplicate and leakage gates are added by 1E.
 """
 from __future__ import annotations
@@ -24,9 +25,11 @@ from ..execution.py_runner import PythonSandbox
 from ..execution.results import frame_result
 from ..execution.sql_runner import explain_ok, run_sql
 from .fixtures import Fixture, pandas_tables, schema_context
+from .grounding import ungrounded_labels
 from .spec import TaskSpec
 
-__all__ = ["DATASET_VERSION", "FamilyReport", "FixtureSet", "emit_records", "is_degenerate", "validate_family"]
+__all__ = ["DATASET_VERSION", "FamilyReport", "FixtureSet", "emit_records", "is_degenerate", "record_schema",
+           "validate_family"]
 
 DATASET_VERSION = "2.0.0"
 
@@ -47,6 +50,7 @@ class FamilyReport:
     expected: dict[str, dict[str, Any]] = field(default_factory=dict)  # fixture -> result
     runs: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)  # lang -> fixture -> info
     gates: dict[str, dict[str, bool]] = field(default_factory=dict)  # lang -> gate -> bool
+    label_gaps: dict[str, dict[int, list[str]]] = field(default_factory=dict)  # lang -> variant no. -> labels
 
     def passed(self, lang: str) -> bool:
         return all(self.gates.get(lang, {"missing": False}).values())
@@ -74,11 +78,28 @@ def _oracle_result(spec: TaskSpec, fx: Fixture) -> dict[str, Any]:
     return res
 
 
+def record_schema(spec: TaskSpec, fixtures: FixtureSet) -> dict[str, Any]:
+    """The schema context shared by every record of a family (what the model sees besides the intent)."""
+    primary_fx, _ = fixtures.get(spec.fixtures[0])
+    schema = schema_context(primary_fx, spec.tables, spec.schema_id)
+    schema["business_context"] = {
+        "reporting_currency": spec.business_context.get("reporting_currency"),
+        "as_of_date": spec.business_context.get("as_of_date"),
+        "fiscal_year_start_month": spec.business_context.get("fiscal_year_start_month"),
+        "rule_ids": list(spec.rule_ids),
+        **{k: v for k, v in spec.business_context.items()
+           if k not in {"reporting_currency", "as_of_date", "fiscal_year_start_month"}},
+    }
+    return schema
+
+
 def validate_family(spec: TaskSpec, fixtures: FixtureSet, sandbox: PythonSandbox | None) -> FamilyReport:
     rep = FamilyReport(spec.family_id)
     for fid in spec.fixtures:
         fx, _ = fixtures.get(fid)
         rep.expected[fid] = _oracle_result(spec, fx)
+    schema = record_schema(spec, fixtures)
+    tests = [{"expected": rep.expected[fid]} for fid in spec.fixtures]
     for lang in spec.languages():
         code = spec.sql if lang == "sql" else spec.pandas
         assert code is not None
@@ -108,6 +129,9 @@ def validate_family(spec: TaskSpec, fixtures: FixtureSet, sandbox: PythonSandbox
             runs[fid] = {"ok": run.ok, "error": run.error, "error_type": run.error_type,
                          "match": match, "reason": reason, "result": run.result, "elapsed_s": run.elapsed_s}
         rep.runs[lang] = runs
+        gaps = {vi: g for vi, var in enumerate(spec.variants, start=1)
+                if (g := ungrounded_labels(code, lang, tests, var.text, schema))}
+        rep.label_gaps[lang] = gaps
         rep.gates[lang] = {
             "syntax": syntax_ok,
             "schema_validity": schema_ok,
@@ -115,6 +139,7 @@ def validate_family(spec: TaskSpec, fixtures: FixtureSet, sandbox: PythonSandbox
             "financial_correctness": all(r["match"] for r in runs.values()),
             "ground_truth": spec.ground_truth != "gold_execution",
             "non_degenerate": spec.allow_degenerate or any(not is_degenerate(e) for e in rep.expected.values()),
+            "label_grounding": not gaps,
             "provenance": bool(spec.source.get("dataset") and spec.source.get("license")
                                and (spec.source.get("url") or spec.lineage.get("generator"))),
             "metadata_completeness": bool(spec.contract.get("output_grain") is not None and spec.task_type
@@ -127,16 +152,7 @@ def validate_family(spec: TaskSpec, fixtures: FixtureSet, sandbox: PythonSandbox
 def emit_records(spec: TaskSpec, rep: FamilyReport, fixtures: FixtureSet) -> list[dict[str, Any]]:
     """One record per (language × intent variant). Records carry the validation outcome; callers
     decide whether failing families are kept (they never are for curated corpora)."""
-    primary_fx, _ = fixtures.get(spec.fixtures[0])
-    schema = schema_context(primary_fx, spec.tables, spec.schema_id)
-    schema["business_context"] = {
-        "reporting_currency": spec.business_context.get("reporting_currency"),
-        "as_of_date": spec.business_context.get("as_of_date"),
-        "fiscal_year_start_month": spec.business_context.get("fiscal_year_start_month"),
-        "rule_ids": list(spec.rule_ids),
-        **{k: v for k, v in spec.business_context.items()
-           if k not in {"reporting_currency", "as_of_date", "fiscal_year_start_month"}},
-    }
+    schema = record_schema(spec, fixtures)
     canonical = spec.variants[0].text
     out = []
     for lang in spec.languages():

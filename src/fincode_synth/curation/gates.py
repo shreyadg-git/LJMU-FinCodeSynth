@@ -5,7 +5,7 @@ evidence behind every outcome is recorded in ``Item.gate_notes`` (e.g. ``reexecu
 ``explain:schema_only``, ``recorded:1B``), so a ``pass`` is never silently inferred.
 
 * :func:`static_gates` evaluates the record-level gates that need no sandbox (provenance, metadata,
-  reproducibility, ground truth, non-degeneracy, determinism, Python syntax, and – for external
+  reproducibility, ground truth, non-degeneracy, label grounding, determinism, Python syntax, and – for external
   SQL – an ``EXPLAIN`` re-check against the 1B schema-only database).
 * :func:`reverify_internal` re-executes every internal (synthetic / paired) reference on every test
   fixture with the project sandbox (``execution.sql_runner`` / ``execution.py_runner``) and compares
@@ -31,6 +31,7 @@ from ..execution.compare import compare_results
 from ..execution.sql_runner import explain_ok, run_sql
 from ..ingest.sql_common import classify_sql_error
 from ..tasks.build import is_degenerate
+from ..tasks.grounding import ungrounded_labels
 from .items import Item
 
 try:
@@ -45,8 +46,8 @@ __all__ = ["GATES", "PASS", "FAIL", "NV", "NA", "finalise", "parse_python", "pyt
 
 PASS, FAIL, NV, NA = "pass", "fail", "not_verified", "not_applicable"
 GATES = ("provenance", "schema_validity", "syntax", "execution", "financial_correctness", "ground_truth",
-         "non_degenerate", "deterministic", "duplicate_control", "leakage_control", "metadata_completeness",
-         "reproducibility")
+         "non_degenerate", "label_grounding", "deterministic", "duplicate_control", "leakage_control",
+         "metadata_completeness", "reproducibility")
 FINANCE_CORPORA = {"finance_sql", "finance_python", "paired_financial"}
 _INDEPENDENT = {"independent_oracle", "hand_derived"}
 _SQL_CLOCK = {"CURRENT_DATE", "CURRENT_TIME", "CURRENT_TIMESTAMP"}
@@ -226,12 +227,18 @@ def static_gates(it: Item, rec: Mapping[str, Any], *, schema_db_dir: Path | None
         it.flags.add("nondeterministic_reference")
 
     if internal:
+        # every label the reference writes into its output must be stated in the model input
+        gaps = ungrounded_labels(code, it.language, tests, (rec.get("intent") or {}).get("text") or "",
+                                 rec.get("schema") or {})
+        g["label_grounding"] = FAIL if gaps else PASS
+        n["label_grounding"] = ("ungrounded: " + ", ".join(gaps[:5])) if gaps else "tasks.grounding"
         # syntax / schema / execution / correctness are re-executed by reverify_internal; until then
         # the generator's recorded outcomes stand (evidence "recorded")
         for gate in ("syntax", "schema_validity", "execution", "financial_correctness"):
             g[gate], n[gate] = _b(recorded.get(gate)), "recorded:generator"
         return
 
+    g["label_grounding"], n["label_grounding"] = NA, "external benchmark text used as published"
     # ----------------------------------------------------------------- external benchmarks
     if it.language == "python":
         tree = parse_python(code)

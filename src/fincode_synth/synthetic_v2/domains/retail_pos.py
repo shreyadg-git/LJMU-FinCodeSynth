@@ -1303,7 +1303,10 @@ def _t_basket(f: SpecFactory) -> None:
                         "units": f"count / {sc['ccy']} / units", "currency_basis": sc["ccy"],
                         "revenue_basis": "sale-line value net of discount, ex tax"},
               rule_ids=["RET-006", "RET-007", "RET-009", "RET-015"],
-              params={"dim": dim, "scope": scope, "start": lo, "end": hi})
+              params={"dim": dim, "scope": scope, "start": lo, "end": hi},
+              context={"definitions": {"customer_type": (
+                  "'member' when the transaction has a customer_id, 'walk-in' when customer_id is NULL")}}
+              if dim == "customer_type" else None)
 
 
 def _t_returns_rate(f: SpecFactory) -> None:
@@ -2182,7 +2185,12 @@ def _t_feed_loading(f: SpecFactory) -> None:
         f.add(template="feed_parse_and_validate", task_type="text_to_typed_loading", category="loading",
               difficulty=diff, tables=tables, texts=texts, oracle=oracle, fixtures=FEED_FX, sql=sql, pandas=pd_,
               contract={"output_grain": cols[:1], "measures": cols[1:], "units": None},
-              rule_ids=["RET-017", "RET-018"], eval_tags=["financial_edge_case"], params={"kind": kind})
+              rule_ids=["RET-017", "RET-018"], eval_tags=["financial_edge_case"], params={"kind": kind},
+              context={"definitions": {"feed issue": (
+                  "the first failing check, in this order: business_date null ('missing_date'), business_date not a "
+                  "valid YYYY-MM-DD calendar date after trimming ('invalid_date'), takings_amount null "
+                  "('missing_amount'), takings_amount not digits with an optional '.' and 1-2 decimals after trimming "
+                  "('invalid_amount'), otherwise 'ok'")}})
 
 
 def _feed_issue(r: dict[str, Any]) -> str:

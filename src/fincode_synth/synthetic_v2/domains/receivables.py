@@ -945,7 +945,13 @@ def _t_dso(f: SpecFactory) -> None:
                         "currency_basis": "document currency"},
               rule_ids=["AR-001", "AR-003", "AR-011"], eval_tags=["financial_edge_case"],
               params={"start": lo, "end": hi, "by_segment": seg}, context={"as_of_date": add_days(hi, 2),
-                                                                           "dso_period": f"{lo} to {hi}"})
+                                                                           "dso_period": f"{lo} to {hi}",
+                                                                           "definitions": {"DSO": (
+                  "dso_days = ar_balance / net_credit_sales x days in the period (simple method); ar_balance = open "
+                  "AR at the period end (as-at outstanding > 0.005, write-offs by then excluded); net_credit_sales = "
+                  "gross invoices issued in the period minus credit notes issued in the period; dso_days is NULL "
+                  "when net_credit_sales <= 0; every group with AR or sales activity is reported, in its own "
+                  "document currency (never aggregated across currencies)")}})
 
 
 def _t_overdue(f: SpecFactory) -> None:
@@ -1364,7 +1370,11 @@ def _t_integrity(f: SpecFactory) -> None:
               tables=tables, texts=T, oracle=oracle, fixtures=VAL_FX, sql=sql, pandas=pd_,
               contract={"output_grain": cols[:1], "measures": cols[1:], "units": None},
               rule_ids=["AR-007"] if kind == "status_mismatch" else ["AR-001", "AR-005"],
-              eval_tags=["financial_edge_case"], params={"kind": kind})
+              eval_tags=["financial_edge_case"], params={"kind": kind},
+              context={"definitions": {"orphan allocation issue": (
+                  "'unknown_receipt_and_invoice' when neither the allocation's receipt nor its invoice exists, "
+                  "'unknown_receipt' when only the receipt is missing, 'unknown_invoice' when only the invoice "
+                  "is missing")}} if kind == "orphan_allocations" else None)
 
 
 def _t_days_to_pay(f: SpecFactory) -> None:
@@ -1594,7 +1604,8 @@ def _t_remit_validation(f: SpecFactory) -> None:
               difficulty="advanced", tables=["remittance_import", "customers", "invoices"], texts=texts, oracle=oracle,
               fixtures=VAL_FX, sql=sql, pandas=pd_,
               contract={"output_grain": cols[:1], "measures": cols[1:], "units": None},
-              rule_ids=["AR-010", "AR-012"], eval_tags=["financial_edge_case"], params={"kind": kind})
+              rule_ids=["AR-010", "AR-012"], eval_tags=["financial_edge_case"], params={"kind": kind},
+              context={"definitions": {"remittance validation outcome": "the first failing of the " + checks}})
 
 
 def _t_remit_cleaning(f: SpecFactory) -> None:
@@ -1694,7 +1705,11 @@ def _t_remit_cleaning(f: SpecFactory) -> None:
               tables=["remittance_import"] + (["customers"] if kind == "payer_refs" else ["invoices"] if kind == "invoice_match" else []),
               texts=T, oracle=oracle, fixtures=VAL_FX, sql=sql, pandas=pd_,
               contract={"output_grain": cols[:1], "measures": cols[1:], "units": None},
-              rule_ids=["AR-012"], eval_tags=["financial_edge_case"], params={"kind": kind})
+              rule_ids=["AR-012"], eval_tags=["financial_edge_case"], params={"kind": kind},
+              context={"definitions": {"invoice reference match status": (
+                  "'no_reference' (invoice_ref NULL or blank after trimming), 'matched_raw' (the raw invoice_ref "
+                  "equals an invoice_id), 'matched_after_cleaning' (only the trimmed, upper-cased value matches), "
+                  "else 'unmatched'")}} if kind == "invoice_match" else None)
 
 
 def _t_remit_load(f: SpecFactory) -> None:

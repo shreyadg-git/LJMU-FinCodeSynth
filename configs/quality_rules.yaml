@@ -10,7 +10,7 @@
 version: 1
 outcomes: [pass, fail, not_verified, not_applicable]
 gate_order: [provenance, schema_validity, syntax, execution, financial_correctness, ground_truth, non_degenerate,
-             deterministic, duplicate_control, leakage_control, metadata_completeness, reproducibility]
+             label_grounding, deterministic, duplicate_control, leakage_control, metadata_completeness, reproducibility]
 # single-letter code used in compact id manifests (data/curated/v2.0/external/*.ids.jsonl)
 outcome_codes: {pass: P, fail: F, not_verified: V, not_applicable: A}
 
@@ -35,6 +35,11 @@ definitions:
   non_degenerate: >-
     at least one expected output is not empty / all-null / all-zero (tasks.build.is_degenerate), or the
     generator recorded that the contract allows a degenerate output; no expected outputs - not_verified
+  label_grounding: >-
+    every string label the reference writes into its expected output (a string literal of the reference code
+    that also occurs in an expected row, ISO dates excepted) is stated, as a whole token, in the model input
+    (intent.text + schema incl. business_context.definitions) - fincode_synth.tasks.grounding; external
+    benchmarks - not_applicable (published text is used unchanged)
   deterministic: >-
     reference does not depend on the execution clock or randomness: SQL CURRENT_DATE / CURRENT_TIME /
     CURRENT_TIMESTAMP / 'now' / RANDOM() / RANDOMBLOB(); Python .now() / .today() / .utcnow(), 'now' or
@@ -56,6 +61,7 @@ profiles:
     financial_correctness: [pass]
     ground_truth: [pass]
     non_degenerate: [pass]
+    label_grounding: [pass]
     deterministic: {training: [pass], evaluation: [pass]}
     duplicate_control: [pass]
     leakage_control: [pass]
@@ -69,6 +75,7 @@ profiles:
     financial_correctness: [pass, not_verified, not_applicable]
     ground_truth: [pass, not_verified, not_applicable]
     non_degenerate: [pass, not_verified, not_applicable]
+    label_grounding: [not_applicable]
     deterministic: {training: [pass, fail, not_verified], evaluation: [pass]}
     duplicate_control: [pass]
     leakage_control: [pass]

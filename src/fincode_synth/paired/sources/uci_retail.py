@@ -1530,7 +1530,9 @@ def _t_aov(f: UciFactory) -> None:
               difficulty="intermediate", texts=texts, oracle=oracle, sql=sql, pandas=pd_,
               contract={"output_grain": [cols[0]], "measures": cols[1:]},
               rule_ids=R_ORD + ["UCI-015"] + (["UCI-012"] if variant == "customer_known" else [])
-              + (["UCI-018"] if variant == "country" else []), params={"variant": variant}, edge=variant != "country")
+              + (["UCI-018"] if variant == "country" else []), params={"variant": variant}, edge=variant != "country",
+              context={"definitions": {"customer status": "'known' when customer_id is present, else 'missing'"}}
+              if variant == "customer_known" else None)
 
 
 def _t_multi_country(f: UciFactory) -> None:
@@ -2203,7 +2205,11 @@ def _t_stock_adjustments(f: UciFactory) -> None:
               difficulty="basic", texts=texts, oracle=oracle, sql=sql, pandas=pd_,
               contract={"output_grain": [cols[0]], "measures": cols[1:], "units": "count/units"},
               rule_ids=["UCI-003", "UCI-004", "UCI-010", "UCI-011"] + (["UCI-017"] if variant == "month" else []),
-              params={"variant": variant})
+              params={"variant": variant},
+              context={"definitions": {"stock adjustment note": (
+                  "the description trimmed of surrounding spaces and upper-cased, '(MISSING)' when the description "
+                  "is NULL; notes are reported only when they have at least 2 stock-adjustment lines")}}
+              if variant == "note" else None)
 
 
 PD_KEY = "['invoice', 'stock_code', 'description', 'quantity', 'invoice_date', 'price', 'customer_id', 'country']"
@@ -2714,7 +2720,9 @@ def _t_price_bands(f: UciFactory) -> None:
               texts=texts, oracle=oracle, sql=sql, pandas=pd_,
               contract={"output_grain": ["price_band"], "measures": cols[1:]},
               rule_ids=["UCI-001", "UCI-004", "UCI-006", "UCI-011"] + (["UCI-018"] if sk != "all" else []),
-              params={"scope": sk}, edge=False)
+              params={"scope": sk}, edge=False,
+              context={"definitions": {"price bands": (
+                  f"sale lines are banded by unit price (GBP) into {bl}; each band includes its lower bound")}})
 
 
 TEMPLATES = (_t_net_sales_by_month, _t_net_sales_by_country, _t_top_products, _t_line_class_summary, _t_non_product,

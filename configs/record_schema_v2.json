@@ -61,7 +61,8 @@
                   "properties": {
                     "name": {"type": "string"},
                     "type": {"type": "string", "description": "SQLite declared type"},
-                    "logical_type": {"enum": ["text", "integer", "decimal", "date", "boolean"]},
+                    "logical_type": {"enum": ["text", "integer", "decimal", "date", "datetime", "boolean", null],
+                                     "description": "null = type not recoverable from the source schema (some FINCH/Spider columns)"},
                     "description": {"type": "string"},
                     "unit": {"type": ["string", "null"]},
                     "nullable": {"type": "boolean"},
@@ -82,7 +83,9 @@
             "reporting_currency": {"type": ["string", "null"]},
             "as_of_date": {"type": ["string", "null"]},
             "fiscal_year_start_month": {"type": ["integer", "null"]},
-            "rule_ids": {"type": "array", "items": {"type": "string"}}
+            "rule_ids": {"type": "array", "items": {"type": "string"}},
+            "definitions": {"type": "object", "additionalProperties": {"type": "string"},
+                            "description": "term -> definition text (part of the model input); states business rules and the label vocabulary of the expected output"}
           }
         }
       }
