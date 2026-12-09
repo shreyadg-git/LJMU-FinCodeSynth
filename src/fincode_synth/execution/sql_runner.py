@@ -4,6 +4,8 @@
 * An authorizer allows only ``SELECT``, column ``READ``, ``FUNCTION`` and ``RECURSIVE`` actions;
   writes, ``ATTACH``, ``PRAGMA``, DDL and transactions are denied.
 * A progress handler aborts the statement after ``timeout_s`` seconds of wall-clock time.
+* ``SQLITE_LIMIT_LENGTH`` caps any string, blob or row at 50 MB (memory) and
+  ``SQLITE_LIMIT_SQL_LENGTH`` the statement text at 1 MB.
 * Only one statement is accepted (sqlite3 itself rejects multi-statement strings).
 * At most ``max_rows + 1`` rows are fetched; ``truncated`` is set when the cap is exceeded.
 """
@@ -27,6 +29,10 @@ _ALLOWED = {
 }
 
 
+_MAX_VALUE_BYTES = 50_000_000  # largest string/blob/row a statement may build (memory cap)
+_MAX_SQL_BYTES = 1_000_000  # longest accepted statement text
+
+
 def _authorizer(action: int, arg1: Any, arg2: Any, dbname: Any, source: Any) -> int:
     return sqlite3.SQLITE_OK if action in _ALLOWED else sqlite3.SQLITE_DENY
 
@@ -48,6 +54,8 @@ class SqlRun:
 def _connect(db_path: str | Path, timeout_s: float) -> tuple[sqlite3.Connection, list[float]]:
     uri = f"file:{Path(db_path).resolve().as_posix()}?mode=ro&immutable=1"
     con = sqlite3.connect(uri, uri=True, timeout=1.0, check_same_thread=False)
+    con.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, _MAX_VALUE_BYTES)
+    con.setlimit(sqlite3.SQLITE_LIMIT_SQL_LENGTH, _MAX_SQL_BYTES)
     con.set_authorizer(_authorizer)
     deadline = [time.monotonic() + timeout_s]
     con.set_progress_handler(lambda: 1 if time.monotonic() > deadline[0] else 0, 1000)

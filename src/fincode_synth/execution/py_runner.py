@@ -1,7 +1,9 @@
 """Parent-side controller for the isolated Python worker (DESIGN.md §5.2).
 
-``PythonSandbox`` keeps one worker process alive, sends it jobs, enforces a wall-clock watchdog
-and restarts the worker after any crash or timeout::
+``PythonSandbox`` keeps one worker (template) process alive in its own process group, with a
+minimal environment (:func:`worker_env`). The worker forks a fresh child per job; this side
+enforces a wall-clock watchdog and restarts the worker (killing its process group) after any
+crash or timeout::
 
     with PythonSandbox() as sb:
         run = sb.run(code, tables={"sales": {"file": "sales.csv", "types": {...}}},
@@ -14,6 +16,8 @@ import itertools
 import json
 import os
 import select
+import shutil
+import signal
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -22,9 +26,26 @@ from typing import Any, Mapping
 
 from ._py_worker import check_policy
 
-__all__ = ["PyRun", "PythonSandbox", "check_policy"]
+__all__ = ["PyRun", "PythonSandbox", "check_policy", "worker_env"]
 
 _WORKER = Path(__file__).with_name("_py_worker.py")
+_THREAD_VARS = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
+
+
+def worker_env(base: Mapping[str, str] | None = None) -> dict[str, str]:
+    """Environment for the worker: PATH, locale, TMPDIR, single-threaded BLAS/OpenMP and UTC.
+    Nothing else (credentials, tokens, HOME, PYTHON*) is inherited from ``base``.
+
+    ``TZ=UTC0`` is a POSIX rule rather than a zone file: after ``fork()`` macOS' C library cannot
+    reuse its time-zone cache and would re-read a zone file on every ``strftime`` call."""
+    base = os.environ if base is None else base
+    env = {"PATH": base.get("PATH") or os.defpath, "TZ": "UTC0"}
+    for key in ("LANG", "LC_ALL", "TMPDIR"):
+        if base.get(key):
+            env[key] = base[key]
+    env.setdefault("LANG", "C.UTF-8")
+    env.update({key: "1" for key in _THREAD_VARS})
+    return env
 
 
 @dataclass
@@ -50,29 +71,42 @@ class PythonSandbox:
         self._ids = itertools.count(1)
         self.restarts = 0
         self.pandas_version: str | None = None
+        self._workdir: str | None = None
 
     # -------------------------------------------------------------------------- lifecycle
     def start(self) -> None:
-        env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
         self.proc = subprocess.Popen(
             [self.python, "-I", "-B", str(_WORKER)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-            text=True, encoding="utf-8", bufsize=1, env=env, cwd=str(_WORKER.parent),
+            text=True, encoding="utf-8", bufsize=1, env=worker_env(), cwd=str(_WORKER.parent),
+            start_new_session=True,
         )
         hello = self._read_line(self.startup_timeout_s)
         if hello is None:
             self.close()
             raise RuntimeError("python worker failed to start")
-        self.pandas_version = json.loads(hello).get("pandas")
+        info = json.loads(hello)
+        self.pandas_version = info.get("pandas")
+        workdir = info.get("workdir")
+        if isinstance(workdir, str) and Path(workdir).name.startswith("fcs_sandbox_"):
+            self._workdir = workdir
 
     def close(self) -> None:
         if self.proc is not None:
+            try:
+                if self.proc.returncode is None:  # the worker and any job child share its process group
+                    os.killpg(self.proc.pid, signal.SIGKILL)
+            except OSError:  # pragma: no cover
+                pass
             try:
                 self.proc.kill()
                 self.proc.wait(timeout=5)
             except Exception:  # pragma: no cover
                 pass
             self.proc = None
+        if self._workdir is not None:  # job directories of a worker that was killed mid-job
+            shutil.rmtree(self._workdir, ignore_errors=True)
+            self._workdir = None
 
     def restart(self) -> None:
         self.close()

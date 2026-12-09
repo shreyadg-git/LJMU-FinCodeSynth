@@ -73,6 +73,10 @@ Implemented in `fincode_synth.execution`.
 
 ### 5.1 SQL – `sql_runner.run_sql(code, db_path, *, timeout_s=5.0, max_rows=200_000)`
 * Connection: `sqlite3.connect(f"file:{db_path}?mode=ro&immutable=1", uri=True)`.
+* Memory cap (set before the authorizer): `SQLITE_LIMIT_LENGTH` = 50,000,000 bytes, the largest
+  string, blob or row a statement may build (`SELECT length(randomblob(200000000))` fails with
+  `string or blob too big`), and `SQLITE_LIMIT_SQL_LENGTH` = 1,000,000 bytes of statement text.
+  This is a per-value cap, not a total memory cap.
 * `set_authorizer`: allow only `SQLITE_SELECT`, `SQLITE_READ`, `SQLITE_FUNCTION`,
   `SQLITE_RECURSIVE`; deny everything else (writes, ATTACH, PRAGMA, DDL, transactions).
 * `set_progress_handler` every 1,000 VM instructions aborts after `timeout_s` wall-clock.
@@ -80,18 +84,123 @@ Implemented in `fincode_synth.execution`.
   `truncated` flag.
 
 ### 5.2 Python/Pandas – `py_runner.PythonSandbox`
-* A persistent worker process started as `python -I -m fincode_synth.execution._py_worker`
-  (isolated mode), restarted after any crash or timeout. Jobs are JSON lines over stdin/stdout.
-* Per job: fresh namespace; fixtures loaded as DataFrames bound to their table names (mode
-  `frames`), or, for v1 code that calls `pd.read_csv("data/raw/csv/<t>.csv")`, `pd.read_csv` is
-  wrapped so it may only read files under the job's fixture directory (mode `v1_files`).
-* Static policy (AST) before execution: imports limited to `pandas, numpy, math, datetime,
-  decimal, re, statistics, collections, itertools, functools`; no names/attributes starting with
-  `__`; no `exec, eval, compile, open, input, globals, locals, vars, getattr, setattr, delattr,
-  breakpoint, __import__`; no writer/IO attributes (`to_csv, to_parquet, to_excel, to_pickle,
-  to_sql, to_json, to_html, read_pickle, read_sql, system, popen`).
-* Limits: `resource.RLIMIT_CPU`, `RLIMIT_FSIZE`=0, wall-clock watchdog (default 20 s).
-* The program's answer is the variable `result` (DataFrame, Series or scalar).
+Defence in depth inside one OS user account. Each layer is meant to stop what the previous one
+misses; none of them is an OS-level security boundary on its own (see *Residual risk*).
+
+* **Process model.** `PythonSandbox` starts one worker, `python -I -B _py_worker.py` (isolated
+  mode, no bytecode writes), in its own process group, and talks to it in JSON lines over
+  stdin/stdout. The worker is a *template*. It imports pandas, numpy, the allowed modules and the
+  result converter. It runs a trusted warm-up that triggers pandas' lazy imports. It caches fixture
+  tables. It never executes user code. For each job the template:
+  1. applies the static policy (below);
+  2. loads the job's tables into its cache (trusted code);
+  3. creates a private job directory: empty in mode `frames`, or a fresh copy of the fixture
+     directory in mode `v1_files`;
+  4. calls `os.fork()`.
+
+  The child runs the job, writes one JSON result to a private pipe and calls `os._exit`. Monkey
+  patches, imports and any other state die with the child, so a job cannot affect later jobs. The
+  template treats the child's answer as untrusted data: it keeps only known fields and attaches
+  the job id itself. It kills the child with `SIGKILL` at `timeout_s` + 1 s (`Timeout`). It maps a
+  child that dies to an error type: `SIGXCPU` or the CPU limit gives `Timeout`, any other
+  `SIGKILL` gives `MemoryError`, and any other signal or exit without a result gives
+  `WorkerCrash`. It then deletes the job directory. The parent also keeps a watchdog at
+  `timeout_s` + 5 s. When it fires, the parent kills the worker's process group and restarts it.
+  On restart and close the whole process group is killed.
+* **Environment.** The worker gets only `PATH`, `LANG`/`LC_ALL` (default `C.UTF-8`), `TMPDIR`,
+  `TZ=UTC0` and `OPENBLAS/OMP/MKL/VECLIB` thread counts of 1 (`py_runner.worker_env`). Nothing
+  else is inherited: no credentials, no `HOME`, no `PYTHON*`. `TZ=UTC0` is a POSIX rule, not a
+  zone file. After `fork()` the macOS C library cannot reuse its time-zone cache and would
+  otherwise reread a zone file on every `strftime` call. With this setting, local time inside the
+  sandbox is UTC on every machine. Fork safety: no Python threads exist in the template
+  (`threading.active_count() == 1`). On macOS, importing pyarrow leaves two idle libdispatch
+  work-queue threads, which the OS manages and which hold no interpreter state.
+* **Static policy (AST, `check_policy`)**, applied before anything runs:
+  * Imports are limited to `pandas, numpy, math, datetime, decimal, re, statistics, collections,
+    itertools, functools`. No relative or star imports, and no private or banned component in a
+    dotted import (`from pandas.io.common import os` is rejected).
+  * No name starting with `__`. No attribute or `match` keyword pattern starting with `_`. No string
+    constant that contains a dunder name (`'{0.__class__}'`, `{'__array_interface__': ...}`).
+  * No `exec, eval, compile, open, input, globals, locals, vars, getattr, setattr, delattr,
+    breakpoint, __import__, memoryview, help, exit, quit`. No `global`/`nonlocal`.
+  * No attribute in `BANNED_ATTRS`:
+    * every pandas reader except `read_csv` and every writer (`to_csv` … `to_string`,
+      `ExcelWriter`);
+    * numpy file IO, pickling and raw memory (`tofile, fromfile, savetxt, loadtxt, genfromtxt,
+      save, savez, load, memmap, dump, as_strided, ctypeslib, ctypes`);
+    * module chains (`io, core, compat, util, lib, testing, os, sys, subprocess, builtins,
+      importlib, inspect, traceback, gc, pickle, marshal, pyarrow, pa` …);
+    * process and filesystem calls (`system, popen, posix_spawn, kill, remove, environ, listdir,
+      scandir, walk, chdir` …);
+    * frame and closure introspection (`f_back, f_globals, tb_frame, gi_frame, cell_contents`);
+    * string evaluation (`eval, query, exec`).
+
+  `rename` and `replace` stay allowed because pandas uses them. Before these bans were added, the
+  verdict was checked for every internal reference (2,966), every v1 Python program (3,000) and
+  every DS-1000 reference (291). No verdict changed.
+* **Child set-up**, in this order:
+  1. stdin, stdout and stderr point at `/dev/null`;
+  2. resource limits: `RLIMIT_FSIZE` = 0 (with `SIGXFSZ` ignored), `RLIMIT_CORE` = 0,
+     `RLIMIT_CPU` = ⌈`timeout_s`⌉ + 1 s (hard limit + 1 s), and `RLIMIT_NPROC` = 0 (no new
+     processes; on Linux also no new threads). On Linux only, `RLIMIT_AS` = current size + 4 GiB.
+     macOS does not enforce address-space limits;
+  3. reduced builtins and a guarded `__import__` that repeats the import rules;
+  4. each table is bound as a copy-on-write shallow copy of the cached DataFrame;
+  5. chdir into the job directory;
+  6. `pd.read_csv` is confined to the job's fixture copy. In mode `frames` it may not read at all;
+  7. the audit hook is installed;
+  8. `exec` runs under a `SIGALRM` interval timer of `timeout_s`.
+
+  The answer is the variable `result` (DataFrame, Series or scalar).
+* **Audit hook (`sys.addaudithook`)**, installed after fixtures are bound and right before `exec`:
+  * `open`: denied for write, append, create or update modes, for any write flag, and for file
+    descriptors and non-`str`/`bytes` paths. A read is allowed only if the path, after symbolic
+    links are resolved, lies under an allowed root. The roots are `sys.prefix`,
+    `sys.base_prefix`, `sys.exec_prefix` and their real paths (stdlib and site-packages), the
+    repository's `src/`, the zoneinfo `TZPATH` directories, and in `v1_files` mode the job's
+    fixture copy. The evaluation gold under `data/` is therefore unreadable.
+  * `os.listdir`/`os.scandir`: allowed under the same roots.
+  * Denied outright: all other `os.*` events (rename, remove, mkdir, chmod, truncate, chdir,
+    exec, spawn, `posix_spawn`, fork, system, kill, putenv, xattr, …), `subprocess.*`,
+    `shutil.*`, `socket.*`, `ctypes.*`, `urllib.*`, `http.client.*`, `sqlite3.*`, `mmap.*`,
+    `fcntl.*`, `resource.*`, `signal.*`, `tempfile.*`, `pickle.*` (`find_class`), `gc.*`
+    (`get_objects`, `get_referrers`), `code.__new__`, `function.__new__`, `sys.settrace`,
+    `sys.setprofile`, `sys._current_frames`, `sys.monitoring.*`, `webbrowser.open` and
+    `builtins.input`.
+  * `sys._getframe`: allowed only when the returned frame belongs to library code. This lets
+    pandas warnings find their stack level; user and worker frames are refused.
+  * `object.__setattr__`/`__delattr__`: denied on modules and on pandas, numpy and builtins types.
+    CPython audits only special attributes, so fork-per-job is what removes monkey patches.
+  * `import`: denied for a top-level module that is neither allow-listed nor already loaded.
+    Submodules that pandas loads lazily remain importable.
+  * The hook keeps all of its state in a closure built before user code runs. That state is C
+    functions, methods of immutable builtin types and frozen root sets. Rebinding a module
+    attribute (`os.readlink = …`) therefore cannot change its decisions.
+* **Measured cost.** All 9,093 reference × fixture runs of the internal Python references
+  (2,966 records) give identical results before and after the change. On macOS arm64 the run
+  takes 442 s against 302 s before. About 2 ms of the overhead is `fork`; most of the rest is
+  soft page faults, because XNU fills a forked child's page tables lazily. Loading fixtures in the
+  child instead of the template cache would add about 7 ms per table.
+
+**Residual risk.** This boundary runs inside the user's process; it is not an OS boundary. Code
+that passes the static policy can still reach arbitrary objects through pandas' own string
+dispatch, for example `type(gb).agg(obj, name, *args)` calls `getattr(obj, name)(*args)`. The
+audit hook then stops every Python-level side effect. Native code raises no audit events, and
+two native paths remain open:
+* pyarrow's file API (`pyarrow.OSFile`) can still truncate or read files;
+* numpy's array interface accepts raw pointers, which allows arbitrary memory reads and writes.
+
+With memory access, a determined program could disable the hook. Accidental damage is blocked.
+Adversarial programs need an OS-level sandbox. Before Phase 2 scores untrusted predictions at
+scale, run each worker under such a sandbox:
+* **Linux:** `bwrap` or `nsjail` with a read-only bind of the interpreter and fixtures, no
+  network and a tmpfs working directory, or a locked-down container (seccomp, `--network none`,
+  read-only root, memory cgroup).
+* **macOS:** a Seatbelt profile. A prototype that called `sandbox_init` in the child with
+  `(deny file-write*) (deny network*) (deny process-exec* process-fork)` plus a
+  `(deny file-read* (subpath "<repo>/data"))` rule blocked the pyarrow write and the gold read.
+  It added about 7.5 ms per job. It was not adopted because the API is deprecated and
+  macOS-only.
 
 ### 5.3 Canonical result form – `results.Result`
 ```json
